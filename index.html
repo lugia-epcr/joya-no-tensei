@@ -2869,7 +2869,7 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 強い眠気が、まぶたの上に降りてくる。
 
 @fx whiteout
-@bgm -
+@bgm - fade=1000
 @bg 電車の車内・夜（現実）
 
 @fx clear
@@ -3309,7 +3309,6 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 
 @ch -
 @bg 商店街・夜明け前
-@bgm 灯のテーマ（ピアノ）
 
 ふたりで参道を下り、商店街を抜ける。
 彼女は、ずっと僕の手を握っていた。
@@ -3947,6 +3946,7 @@ function se(n,fade,loop){
   a=makeLoop(r.url,'se',!loop,done);a._name=n;a._g=1;a._bell=isBell(n);a._t0=performance.now();if(/百八つ目/.test(n))a._min=8000;
   setVol('se',a);sePlaying.add(a);a.play().catch(done);if(a._bell)refreshDuck()}
 function applyVol(){setVol('bgm',players.bgm);setVol('amb',players.amb);for(const a of sePlaying)setVol('se',a)}
+function fadeAll(ms){for(const k in players){const a=players[k];if(a){if(a._rt)clearInterval(a._rt);fadeOutStop(a,k,ms)}players[k]=null}S.bgm=S.amb=null;for(const a of sePlaying){if(a._rt)clearInterval(a._rt);fadeOutStop(a,'se',ms)}sePlaying.clear();if(duckTmr)clearInterval(duckTmr);duckTmr=null;duck=1}
 function stopAll(){for(const k in players){if(players[k]){if(players[k]._rt)clearInterval(players[k]._rt);players[k].pause()}players[k]=null}S.bgm=S.amb=null;for(const a of sePlaying){if(a._rt)clearInterval(a._rt);a.pause()}sePlaying.clear();if(duckTmr)clearInterval(duckTmr);duckTmr=null;duck=1}
 
 /* ---------- 雪 ---------- */
@@ -4141,7 +4141,7 @@ function finish(a){
   $('#eChoices').innerHTML='<tbody>'+(chosen.map(t=>'<tr><td>'+esc(t)+'</td></tr>').join('')||'<tr><td>なし</td></tr>')+'</tbody>';
   const cpm=elapsed>0?Math.round(chars/(elapsed/60000)):0;
   $('#eStats').textContent='読んだ文字数 '+chars.toLocaleString()+'字（1分あたり約'+cpm+'字）。好感度 '+val('aff')+'、かけら '+val('frags')+'個。';
-  stopAll();$('#endscr').classList.add('show');titleInfo()}
+  fadeAll(1800);$('#endscr').classList.add('show');titleInfo()}
 function toTitle(){gen++;busy=false;inChoice=false;$('#choices').style.display='none';clearInterval(tmr);clearTimeout(atmr);playing=false;running=false;stopAll();setAuto(false);setSkip(false);document.querySelectorAll('.ov').forEach(o=>o.classList.remove('show'));$('#title').classList.add('show');titleInfo()}
 function titleInfo(){
   const e=endings(),[ia,inn]=countAssigned('image');
