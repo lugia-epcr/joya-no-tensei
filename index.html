@@ -154,8 +154,8 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 <div id="notice" class="ov show" style="z-index:8;cursor:pointer;background:#05070f"><div class="pane" style="max-width:900px;padding-top:120px;font-family:'Shippori Mincho',serif">
 <p style="color:var(--ink);font-size:21px;line-height:2;margin:0 0 18px">この作品はフィクションです。<br>実在の人物・団体・地名とは関係ありません。</p>
 <p style="color:var(--ink);font-size:21px;line-height:2;margin:0 0 18px">音が出ます。音量にご注意ください。</p>
-<p style="color:var(--ink);font-size:21px;line-height:2;margin:0 0 18px">本作の画像は、画像生成AI（Google Gemini）で作成しています。<br><span class="hasBgm" style="display:none">BGMは、音楽生成AI（Suno）で作成しています。<br></span>シナリオ・ロゴ・プログラムなどにも、生成AI（Claude）を使っています。<br><span style="font-size:17px;color:var(--dim)">詳しくはタイトル画面の「クレジット」をご覧ください。</span></p>
-<p style="color:var(--dim);font-size:17px;line-height:1.9;margin:0 0 40px">セーブデータは、このブラウザに保存されます。</p>
+<p style="color:var(--ink);font-size:21px;line-height:2;margin:0 0 18px">本作は、生成AIを使って制作しています。<br>画像は Google Gemini<span class="hasBgm" style="display:none">、BGM は Suno</span> で生成し、るぎあが選びました。<br>シナリオは、るぎあの構成・指示をもとに Claude が執筆し、るぎあが加筆修正しています。<br><span style="font-size:17px;color:var(--dim)">詳しくはタイトル画面の「クレジット」をご覧ください。</span></p>
+<p style="color:var(--dim);font-size:17px;line-height:1.9;margin:0 0 40px">セーブデータと既読の記録は、このブラウザの中だけに保存されます。外部には送信しません。</p>
 <p style="color:var(--accent);font-size:19px;letter-spacing:.2em;text-align:center;animation:blink 1.6s infinite">クリック・タップで始まります</p>
 </div></div>
 <div id="title" class="ov"><div class="in">
@@ -4204,9 +4204,15 @@ $('#credBody').innerHTML=`<p style="color:var(--ink);font-size:17px">原作・�
 <p style="color:var(--ink);font-size:17px">画像（背景・立ち絵・イベントCG）<br>Google Gemini（画像生成AI）で生成し、るぎあが選定<br>合成・修正・色調整などの仕上げに Claude を使用</p>
 <p class="hasBgm" style="display:none;color:var(--ink);font-size:17px">BGM<br>Suno（音楽生成AI・有料プラン）で生成し、るぎあが選定<br>ループの加工に Claude を使用</p>
 <p style="color:var(--ink);font-size:17px">タイトルロゴ・プログラム・音声の加工<br>Claude（Anthropic の生成AI）</p>
-<p style="color:var(--ink);font-size:17px">効果音・環境音<br>効果音ラボ（https://soundeffect-lab.info/）<br>OtoLogic（https://otologic.jp/）CC BY 4.0<br>Freesound（CC0 素材）</p>
-<p style="color:var(--ink);font-size:17px">フォント<br>しっぽり明朝（Shippori Mincho）© The Shippori Mincho Project Authors　SIL Open Font License 1.1</p>
-<p style="font-size:15px">本作は、生成AIを用いて制作しています。</p>`;
+<p style="color:var(--ink);font-size:17px">効果音・環境音<br>OtoLogic（https://otologic.jp）<br>CC BY 4.0（https://creativecommons.org/licenses/by/4.0/deed.ja）<br><span style="font-size:15px;color:var(--dim)">一部の音源を切り出し・加工して使用</span><br>効果音ラボ（https://soundeffect-lab.info/）<br>Freesound（CC0 の素材）<br><span style="font-size:15px;color:var(--dim)">自動販売機の作動音は、素材を使わずに合成</span></p>
+<p style="color:var(--ink);font-size:17px">フォント<br>しっぽり明朝（Shippori Mincho）© The Shippori Mincho Project Authors<br>SIL Open Font License 1.1（ライセンス全文：fonts/OFL.txt）</p>
+<p style="font-size:15px">本作は、生成AIを用いて制作しています。</p>
+<p style="font-size:15px;color:var(--dim);line-height:1.9;margin-top:28px">この作品はフィクションです。実在の人物・団体・地名とは関係ありません。<br>
+本作（画像・音声・文章・プログラム）の無断転載・再配布・販売はご遠慮ください。<br>
+ただし、フォント・効果音など第三者の素材は、それぞれのライセンス・利用規約に従います。<br>
+実況・配信は、配布ページの「実況・配信ガイドライン」の範囲で自由に行えます。<br>
+セーブデータと既読の記録は、このブラウザの中だけに保存され、外部には送信されません。</p>
+<p style="font-size:15px;text-align:center;margin-top:18px">© 2026 るぎあ</p>`;
 $('#tCred').onclick=()=>open('credits');
 if(Object.keys(BUILTIN).some(k=>k.startsWith('bgm:')))document.querySelectorAll('.hasBgm').forEach(e=>e.style.display='');
 $('#mLog').onclick=()=>open('logp');
