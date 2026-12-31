@@ -1,0 +1,4229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>除夜ノ点睛</title>
+<meta name="description" content="大晦日の夜、雪の町で。――描きかけの冬に、最後のひと筆を。ブラウザですぐ遊べる冬の恋愛ノベルゲーム（無料・約40分）。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lugia-epcr.github.io/joya-no-tensei/">
+<meta property="og:title" content="除夜ノ点睛（じょやのてんせい）">
+<meta property="og:description" content="――描きかけの冬に、最後のひと筆を。ブラウザですぐ遊べる冬の恋愛ノベルゲーム（無料・約40分）">
+<meta property="og:image" content="https://lugia-epcr.github.io/joya-no-tensei/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--night:#0b1022;--ink:#eef1f7;--dim:#9aa3b8;--win:rgba(9,13,28,.82);--line:rgba(255,255,255,.16);--accent:#e9c46a;--akari:#f3d6c4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1280px;height:720px;flex:none;overflow:hidden;background:var(--night);user-select:none;-webkit-user-select:none}
+.L{position:absolute;inset:0}
+#bg,#cg{background-size:cover;background-position:center;transition:opacity .45s}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;color:rgba(255,255,255,.42);font-size:34px;letter-spacing:.08em;line-height:1.6}
+.ph small{display:block;font-size:17px;letter-spacing:.2em;opacity:.8}
+#bg.ph{background:radial-gradient(ellipse at 50% 110%,#2b3a63 0%,#141c38 45%,#070b18 100%)}
+#bg.ph.warm{background:radial-gradient(ellipse at 50% 110%,#5a4632 0%,#2a2230 50%,#0d0d16 100%)}
+#bg.ph.dawn{background:linear-gradient(#1d2b55 0%,#6d6f9c 55%,#e7b886 100%)}
+#bg.ph.spring{background:linear-gradient(#8fb7d9 0%,#cfe0c3 70%,#9bb67f 100%)}
+#cg.ph{background:radial-gradient(ellipse at 50% 50%,#3a3150 0%,#120f1f 80%)}
+#ch{pointer-events:none;transition:opacity .35s}
+#ch img{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);height:700px}
+#sunL{background:radial-gradient(ellipse at 62% 40%,rgba(255,226,160,.95),rgba(255,196,120,.55) 38%,rgba(255,170,90,0) 75%);mix-blend-mode:screen;opacity:0;transition:opacity 10s}
+#sunL.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#sunL.on{opacity:1!important}}
+@keyframes sun{to{opacity:1}}
+#ch .box{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:330px;height:600px;border:2px dashed rgba(243,214,196,.5);border-bottom:0;border-radius:160px 160px 0 0;background:linear-gradient(rgba(243,214,196,.10),rgba(20,20,30,.5));display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--akari);font-size:26px;gap:8px}
+#ch .box small{font-size:15px;opacity:.7}
+.tag{position:absolute;right:14px;bottom:240px;font:13px/1.4 system-ui,sans-serif;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:4px;color:#ffd}
+#snow{pointer-events:none}
+#fx{pointer-events:none;background:#000;opacity:0;transition:opacity .6s}
+#card{pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:44px;letter-spacing:.12em;opacity:0;transition:opacity .6s;text-shadow:0 2px 18px #000}
+#stage.attitle .ov{background:#05070f}
+#slots .slot:disabled{opacity:.4}
+</style>
+<div id="wrap"><div id="stage">
+<div id="bgOld" class="L" style="opacity:0;background-size:cover;background-position:center"></div>
+<div id="bg" class="L ph"></div>
+<div id="ch" class="L"></div>
+<div id="cgOld" class="L" style="opacity:0;background-size:cover;background-position:center"></div>
+<div id="cg" class="L" style="opacity:0"></div>
+<div id="sunL" class="L" style="pointer-events:none"></div>
+<canvas id="snow" class="L" width="1280" height="720"></canvas>
+<div id="fx" class="L"></div>
+<div id="card" class="L"></div>
+
+<style>
+#win{position:absolute;left:56px;right:56px;bottom:22px;height:232px;background:var(--win);border:1px solid var(--line);border-radius:10px;padding:30px 44px 0;font-size:25px;line-height:1.78;transition:opacity .3s}
+#name{position:absolute;top:-21px;left:28px;padding:5px 22px;background:#141b36;border:1px solid var(--line);border-radius:6px;font-size:21px;letter-spacing:.1em;display:none}
+#name.akari{color:var(--akari)}
+#msg div{white-space:pre-wrap}
+#more{position:absolute;right:30px;bottom:44px;color:var(--accent);font-size:18px;opacity:0;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+#bar{position:absolute;right:16px;bottom:8px;display:flex;gap:4px;font-family:system-ui,sans-serif}
+#bar button{background:none;border:0;color:var(--dim);font-size:13px;padding:6px 9px;border-radius:4px}
+#bar button:hover{color:#fff;background:rgba(255,255,255,.08)}
+#bar button.on{color:var(--accent)}
+#hud{position:absolute;top:12px;right:14px;font:14px/1.5 system-ui,sans-serif;background:rgba(0,0,0,.45);padding:5px 12px;border-radius:6px;text-align:right}
+#dbg{position:absolute;top:12px;left:14px;font:13px/1.5 system-ui,sans-serif;background:rgba(0,0,0,.45);padding:5px 12px;border-radius:6px;display:none}
+#toasts{position:absolute;top:52px;left:14px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.toast{font:14px/1.4 system-ui,sans-serif;background:rgba(0,0,0,.6);padding:5px 12px;border-radius:6px;animation:tf 3.2s forwards}
+.toast.frag{font-family:inherit;font-size:20px;background:rgba(80,40,30,.85);border:1px solid #d9a57a;padding:10px 18px}
+@keyframes tf{0%{opacity:0;transform:translateY(-6px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
+#choices{position:absolute;inset:0 0 250px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,.25)}
+#choices button{width:660px;padding:16px 24px;font-size:23px;background:rgba(14,20,42,.92);border:1px solid rgba(255,255,255,.3);border-radius:8px;transition:background .15s}
+#choices button:hover,#choices button:focus-visible{background:rgba(52,64,110,.95);outline:none;border-color:var(--accent)}
+#choices.lock button{pointer-events:none}
+#choices button.seen::after{content:" ✓";color:var(--accent);font-size:.8em}
+#stage.compact #bar{top:auto;bottom:calc(100% + 10px);right:0;gap:10px}
+#stage.compact #bar button{font-size:30px;padding:20px 26px;background:rgba(10,14,30,.55);color:var(--ink)}
+#stage.compact .ov>.pane,#stage.compact .ov>.close{zoom:1.6}
+#stage.compact #title .menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:640px}
+#stage.compact #title .menu .btn{font-size:30px;padding:14px;margin:0}
+#stage.compact #title h1 img{max-height:230px!important}
+#stage.compact #choices button{font-size:32px;padding:22px 30px}
+#stage.compact #bar button:not([data-a=auto]):not([data-a=skip]):not([data-a=menu]){display:none}
+#ch img{transition:opacity .13s}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 10px;font-family:"Shippori Mincho",serif}
+.slot small{color:var(--dim);font-family:system-ui,sans-serif;font-size:14px}
+.slot.ask{border-color:var(--accent)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.gal button{padding:0;border:1px solid var(--line);border-radius:6px;background:#111;aspect-ratio:16/9;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .lock{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:22px;height:100%}
+#cgView{position:absolute;inset:0;z-index:7;background:#000 center/contain no-repeat;display:none;cursor:pointer}
+#cgView.show{display:block}
+#win.big{font-size:29px}
+#win.hide{opacity:0!important}
+#bar button.on::after{content:"中"}
+#rot{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.88);font:20px/1.7 system-ui,sans-serif;text-align:center;padding:24px;color:var(--ink)}
+#rot.show{display:flex}
+.pane p.hint{font-family:"Shippori Mincho",serif;font-size:21px;line-height:1.8;color:var(--ink);margin:14px 0 22px}
+input[type=range]{width:200px}
+</style>
+<div id="win"><div id="name"></div><div id="msg"></div><div id="more">▼</div>
+<div id="bar">
+<button data-a="qsave">セーブ</button><button data-a="qload">ロード</button><button data-a="log">ログ</button><button data-a="auto">オート</button><button data-a="skip">スキップ</button><button data-a="hide">消す</button><button data-a="menu">メニュー</button>
+</div></div>
+<div id="hud"><span id="chapName">―</span>　<span id="clock">00:00</span></div>
+<div id="dbg"></div>
+<div id="toasts"></div>
+<div id="choices"></div>
+
+<style>
+.ov{position:absolute;inset:0;display:none;background:rgba(5,8,18,.94);z-index:5;overflow:auto;font-family:system-ui,"Hiragino Sans",sans-serif}
+.ov.show{display:block}
+.pane{max-width:960px;margin:0 auto;padding:40px 44px}
+.pane h2{font-family:"Shippori Mincho",serif;font-size:32px;margin:0 0 6px;font-weight:600}
+.pane p{color:var(--dim);font-size:15px;line-height:1.7;margin:6px 0 16px}
+.btn{background:#1b2448;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:11px 20px;font-size:16px;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.main{background:#e9c46a;color:#1a1406;border-color:#e9c46a;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#title{background:radial-gradient(ellipse at 50% 120%,#34406e 0%,#111833 45%,#04060e 100%);font-family:"Shippori Mincho",serif}
+#title .in{position:absolute;inset:0 0 40px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#title h1{font-size:76px;font-weight:600;letter-spacing:.14em;margin:0;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+#title .sub{color:var(--dim);letter-spacing:.3em;font-size:15px;margin-bottom:8px}
+#title .menu{display:flex;flex-direction:column;gap:10px;width:340px}
+#title .menu .btn{font-family:"Shippori Mincho",serif;font-size:19px;padding:9px}
+#title .info{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:14px/1.7 system-ui,sans-serif;color:var(--dim)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--dim);font-weight:500}
+.kind{margin-top:26px}
+.kind h3{font-size:17px;margin:0 0 6px;color:var(--accent);font-weight:600}
+.thumb{width:96px;height:54px;object-fit:cover;border-radius:4px;background:#222;display:block}
+select,input[type=number]{font-size:15px;background:#111831;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:7px 8px;max-width:340px}
+label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.big{font-size:44px;font-family:"Shippori Mincho",serif;font-weight:600;margin:2px 0 10px}
+.logi{padding:10px 0;border-bottom:1px solid var(--line);font-family:"Shippori Mincho",serif;font-size:18px;line-height:1.7}
+.logi b{display:block;font-size:14px;color:var(--dim);font-weight:400}
+.logi.sel{color:var(--accent)}
+.close{position:sticky;top:0;float:right;margin:16px}
+</style>
+
+<div id="notice" class="ov show" style="z-index:8;cursor:pointer;background:#05070f"><div class="pane" style="max-width:900px;padding-top:120px;font-family:'Shippori Mincho',serif">
+<p style="color:var(--ink);font-size:21px;line-height:2;margin:0 0 18px">この作品はフィクションです。<br>実在の人物・団体・地名とは関係ありません。</p>
+<p style="color:var(--ink);font-size:21px;line-height:2;margin:0 0 18px">音が出ます。音量にご注意ください。</p>
+<p style="color:var(--ink);font-size:21px;line-height:2;margin:0 0 18px">本作の画像は、画像生成AI（Google Gemini）で作成しています。<br><span class="hasBgm" style="display:none">BGMは、音楽生成AI（Suno）で作成しています。<br></span>シナリオ・ロゴ・プログラムなどにも、生成AI（Claude）を使っています。<br><span style="font-size:17px;color:var(--dim)">詳しくはタイトル画面の「クレジット」をご覧ください。</span></p>
+<p style="color:var(--dim);font-size:17px;line-height:1.9;margin:0 0 40px">セーブデータは、このブラウザに保存されます。</p>
+<p style="color:var(--accent);font-size:19px;letter-spacing:.2em;text-align:center;animation:blink 1.6s infinite">クリック・タップで始まります</p>
+</div></div>
+<div id="title" class="ov"><div class="in">
+<h1><img src="img/title.webp" alt="除夜ノ点睛" style="display:block;max-height:280px;max-width:720px;width:auto"></h1>
+<div class="sub">Ver.1.0</div>
+<div class="menu">
+<button class="btn main" id="tCont" style="display:none">つづきから</button>
+<button class="btn" id="tStart">はじめから</button>
+<button class="btn" id="tLoad">ロード</button>
+<button class="btn" id="tGal">おもいで</button>
+<button class="btn" id="tOpt">設定</button>
+<button class="btn" id="tCred">クレジット</button>
+<button class="btn" id="tFull">全画面で遊ぶ</button>
+<button class="btn" id="tDebug" hidden>開発用</button>
+</div>
+</div><div class="info" id="tInfo"></div></div>
+
+<div id="assets" class="ov"><button class="btn close" data-close>閉じる</button><div class="pane">
+<h2>画像・音の読み込み</h2>
+<p>いただいた立ち絵・背景・イベントCGは、すでにページに組み込んであります。差し替えたいときや音を足したいときだけ、ここでファイルを選んでください。手元のファイルを選ぶと、名前の似たものを自動で場面に割り当てます。合わないものは右の欄で選び直してください。ファイルはこのブラウザの中で読み込むだけで、どこにも送信されません。ページを開き直したときは、もう一度ファイルを選んでください（割り当ては覚えています）。</p>
+<div class="row">
+<label class="btn main">フォルダを選ぶ<input id="inDir" type="file" webkitdirectory multiple hidden></label>
+<label class="btn">ファイルを選ぶ<input id="inFiles" type="file" accept="image/*,audio/*" multiple hidden></label>
+<button class="btn" id="reAuto">名前から割り当て直す</button>
+<span id="aStat" style="color:var(--dim);font-size:14px"></span>
+</div>
+<p>立ち絵は表情が足りなくても大丈夫です。割り当てのない表情には「微笑み」の画像を使い、右下に本来の表情名を表示します。背景も、たとえば「見晴らし台・夜明け前」が無ければ「見晴らし台」の別の画像を代わりに使います。</p>
+<div id="aList"></div>
+</div></div>
+
+<div id="debug" class="ov"><button class="btn close" data-close>閉じる</button><div class="pane">
+<h2>章を選ぶ・設定</h2>
+<p>途中の章から始めるときは、その時点の好感度とかけらをここで決めてから選んでください。</p>
+<div class="grid2">
+<div>
+<table><tbody>
+<tr><td>好感度（0〜8、5以上で高）</td><td><input id="dAff" type="number" min="0" max="8" value="0"></td></tr>
+<tr><td>かけら</td><td class="row"><label class="ck"><input type="checkbox" id="dF1">①</label><label class="ck"><input type="checkbox" id="dF2">②</label><label class="ck"><input type="checkbox" id="dF3">③</label></td></tr>
+<tr><td>2周目として遊ぶ</td><td><label class="ck"><input type="checkbox" id="dCleared">追加の選択肢を出す</label></td></tr>
+</tbody></table>
+<div id="dChaps" class="row" style="margin-top:18px"></div>
+</div>
+<div>
+<table><tbody>
+<tr><td>好感度・かけらの表示</td><td><label class="ck"><input type="checkbox" id="sDbg">表示する</label></td></tr>
+<tr><td>章名・経過時間・音の名前・統計</td><td><label class="ck"><input type="checkbox" id="sDev">表示する</label></td></tr>
+<tr><td>画像・音の割り当て</td><td><button class="btn" id="tAssets">開く</button></td></tr>
+<tr><td>見たエンディング・既読・セーブ</td><td><button class="btn" id="sReset">記録を消す</button></td></tr>
+</tbody></table>
+<p>プレイ時間を測るときは「章名・経過時間・音の名前・統計」をオンにしてください。終わったときに章ごとの時間と読んだ文字数が出ます。</p>
+</div>
+</div>
+</div></div>
+
+<div id="opts" class="ov"><button class="btn close" data-close>閉じる</button><div class="pane">
+<h2>設定</h2>
+<table><tbody>
+<tr><td>文字の速さ</td><td><input id="sSpeed" type="range" min="0" max="100" value="45"> <span id="sSpeedV"></span></td></tr>
+<tr><td>オートの待ち時間</td><td><input id="sAuto" type="range" min="500" max="4000" step="100" value="1600"> <span id="sAutoV"></span></td></tr>
+<tr><td>BGMの音量</td><td><input id="vBgm" type="range" min="0" max="100" value="60"></td></tr>
+<tr><td>環境音の音量</td><td><input id="vAmb" type="range" min="0" max="100" value="45"></td></tr>
+<tr><td>効果音の音量</td><td><input id="vSe" type="range" min="0" max="100" value="80"></td></tr>
+<tr><td>文字の大きさ</td><td><label class="ck"><input type="checkbox" id="sBig">大きくする</label></td></tr>
+<tr><td>降る雪の演出</td><td><label class="ck"><input type="checkbox" id="sSnow" checked>表示する</label></td></tr>
+<tr><td>画面が白く光る演出</td><td><label class="ck"><input type="checkbox" id="sFlash">弱める</label></td></tr>
+<tr><td>スキップ</td><td><label class="ck"><input type="checkbox" id="sSkipAll">まだ読んでいない文章も飛ばす</label></td></tr>
+</tbody></table>
+<p>操作：クリック・Enter・スペースで次へ。右クリックか H キーで文章の枠を消せます。選択肢は ↑↓ キーで選んで Enter で決定します。Q ですぐにセーブ（クイックセーブ）、L またはマウスホイールを上に回すとログ、Ctrl を押している間は既読スキップします。ロードはメニューから選べます。</p><p>※Ctrl を押したまま W を押すと、ブラウザのタブが閉じることがあります。ご注意ください。</p>
+</div></div>
+<div id="logp" class="ov"><button class="btn close" data-close>閉じる</button><div class="pane"><h2>ログ</h2><div id="logList"></div></div></div>
+
+<div id="menu" class="ov"><div class="pane" style="max-width:420px;padding-top:150px">
+<h2>メニュー</h2>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
+<button class="btn main" data-close>続ける</button>
+<button class="btn" id="mLog">ログ</button>
+<button class="btn" id="mSave">セーブ</button>
+<button class="btn" id="mLoad">ロード</button>
+<button class="btn" id="mOpt">設定</button>
+<button class="btn" id="mTitle">タイトルへ戻る</button>
+</div></div></div>
+
+<div id="slots" class="ov"><button class="btn close" data-close>閉じる</button><div class="pane" style="max-width:640px">
+<h2 id="slTitle">セーブ</h2><p id="slNote"></p><div id="slList"></div></div></div>
+
+<div id="gallery" class="ov"><button class="btn close" data-close>閉じる</button><div class="pane">
+<h2>おもいで</h2><p id="galEnd"></p><div class="gal" id="galList"></div></div></div>
+<div id="cgView"></div>
+
+<div id="credits" class="ov"><button class="btn close" data-close>閉じる</button><div class="pane" style="max-width:760px;font-family:'Shippori Mincho',serif">
+<h2>クレジット</h2>
+<div id="credBody" style="font-size:17px;line-height:2;margin-top:18px"></div></div></div>
+
+<div id="endscr" class="ov"><div class="pane">
+<p id="eKind" style="letter-spacing:.3em;margin:0;color:var(--dim)"></p>
+<div class="big" id="eName"></div>
+<p class="hint" id="eHint"></p>
+<div class="grid2" id="eDev">
+<div><h3 style="color:var(--accent);font-weight:600">プレイ時間</h3><table id="eLaps"></table></div>
+<div><h3 style="color:var(--accent);font-weight:600">選んだ選択肢</h3><table id="eChoices"></table><p id="eStats"></p></div>
+</div>
+<div class="row" style="margin-top:22px"><button class="btn main" id="eTitle">タイトルへ</button></div>
+</div></div>
+</div></div>
+<div id="rot"><div>横向きにすると<br>読みやすくなります<br><small style="font-size:16px;color:var(--dim)">タップでこのまま続ける</small></div></div>
+
+<script type="text/plain" id="scenario">
+# 序章「しろがね」
+
+@bg 電車の車内・夜（現実）
+@bgm -
+@amb 走行音
+
+窓の外を、大粒の白い雪が横殴りに流れていく。
+
+通り過ぎていく山あいの木々は、これでもかというほど雪化粧を塗りたくられ、
+心なしかぐったりしている。
+大雪だ。この町の冬は、いつもこうだった。
+
+@fx memory
+
+『もう、夢とか諦めてさ。地元、帰ってこようかなって』
+
+三十分ほど前に、居酒屋で自分の口から出た言葉を思い出す。
+酔っていた、と言えばそれまでだ。
+
+一度声に出した弱音というのは、強いものなのか、
+ずるずるとその弱音を肯定する愚痴が、滝のようにこぼれていった。
+この弱音が本音なのかは、もうわからない。
+
+同級生たちは「いいじゃん、帰ってこいよ」と笑って、グラスを鳴らした。
+誰も止めなかった。
+僕も、止めてほしかったわけじゃない。
+
+「とりあえず飲めって」
+
+親身さのかけらもない口車に、
+へらへらと乗ったツケは大きかった。
+
+店を出るころには、頬も耳も真っ赤で、
+すっかり夢見心地だった。
+旧交を温めようと、二軒目に誘ってみる。
+
+が、恋人とテレビを見るだの、子どもが待ってるだので、みんな帰っていった。
+酒で火照った僕より、奴らの背中のほうが、よほどあったかそうに見えた。
+
+ひとり、駅までの道を歩いた。
+駅前のゲーセンはドラッグストアに、部活帰りに通ったラーメン屋は、
+コインパーキングになっていた。
+
+そのまま、ほかに行くあてもなく、実家行きの電車に乗って、今に至るわけだ。
+
+@fx clear
+
+【僕】「帰るって言ったって、どこに帰るんだろうな」
+
+年の瀬のがらんとした古い車両で、座席に深く腰掛けて、ため息まじりにぼやく。
+
+大脳を通さずに、右手がひとりでにポケットをまさぐり、スマホを取り出す。
+画面に並ぶのは、年明け納品のデータと、修正依頼の通知ばかりだった。
+
+『色味、もう少しインパクトのある方向でお願いします』
+『あと全体的に、もう少し「映える」感じで』
+
+映える感じ。
+十年この仕事をしてきて、いまだにそれが何色なのか、僕にはわからない。
+たぶん、言っている本人にもわかっていない。
+
+誰だ。こんな曖昧な言葉を、さも正解であるかのように、共通言語にしたのは。
+
+『修正依頼を出すなら、もっと具体的な指示をください』
+『あと、年末年始は営業日ではありません』
+……と打ちたい気持ちとは裏腹に、指先は勝手に動いていた。
+
+『承知いたしました。急ぎ対応いたします』
+
+深くため息をついて、窓に頭をもたれかける。
+ひんやりとして、気持ちいい。
+一瞬だけ沸騰しかけた頭から、熱が抜けていく。
+
+ローカル線の揺れは、昔と変わらない。
+画面の隅の時計は、21時40分。実家の駅まで、あと四十分。
+
+だんだん頭がぼうっとしてくる。
+少しだけ、目を閉じた。
+
+@amb -
+@fx black
+
+――しろがね、しろがね。
+@bg 電車の車内・夜
+@amb 走行音 fade=1500
+
+@fx clear
+
+車掌のアナウンスだろうか、低く響く声で、目が覚めた。
+……しろがね？
+慌てて顔を上げる。車内には、僕しかいなかった。
+
+さっきまで向かいで居眠りしていた青年も、
+通路を挟んだところで寄り添っていたカップルもいない。
+窓の外は、真っ暗だった。
+
+乗り過ごした。
+
+頭がそう判断するより先に、体が動いていた。
+リュックをつかんで、閉まりかけたドアから飛び降りる。
+
+@amb -
+@se ドアの閉まる音
+@bg 白鐘駅のホーム・夜
+
+振り返ったときには、列車はもう動き出していた。
+テールランプが雪の向こうに遠ざかり、音もなく、闇に溶けた。
+
+【僕】「……やっちまった」
+
+@amb 雪の降る静かな環境音
+
+小さな駅だった。
+
+屋根のついたホームがひとつ。古い木のベンチ。
+駅名標には、かすれた字で「白鐘」とある。
+
+しろがね。
+聞いたことがあるような、ないような駅名だった。
+
+【僕】「しろがね……。どこだよ、ここ」
+
+都会で数分おきに電車が来る感覚に慣れてしまっていたが、
+こんな田舎町での乗り過ごしは、絶望的だ。
+
+【僕】「終わった。最悪だ」
+
+次の列車を待とうにも、途方もない。
+退屈するより先に、凍えて雪だるまになってしまう。
+
+【僕】「仕方ない、切り替えるか」
+
+とりあえず、改札を出ることにする。
+
+このあたりでは、無人駅も珍しくない。
+切符を回収箱に落として、改札を抜ける。
+……ここまでは、何もおかしなことはなかったと思う。
+
+@bg 駅前・夜
+
+駅を出て少し歩くと、町の中心らしい小さな広場に出た。
+そこから山に向かって細い通りが続き、
+その道に沿って、古い温泉宿が立ち並んでいる。
+
+大正時代を感じさせる趣のある建物を、あたたかみのあるガス灯が照らしている。
+しんしんと雪が降り積もる様子は、さながら写真のようだった。
+
+通りの脇を、凍りかけた小川が流れている。
+古い木の橋が、雪をかぶっていた。
+
+【僕】「これが、『映える』ってやつか」
+
+意味もなくひとりごちた息が、白くたなびいていく。
+
+温泉街だったのだろう。けれど、湯けむりはどこにも上がっていない。
+
+どの店も、明かりはついている。
+なのに、のれんはどこにも下がっていなかった。
+
+【僕】「……大晦日だもんな。どこも閉まってるか」
+
+スマホは圏外だった。
+待ち受け画面にうつる時刻は、21時40分。
+電車を降りてから、もう何分も歩いたはずなのに。
+
+【僕】「……壊れたか？　勘弁してくれよ」
+
+画面を何度かつついてみる。
+待ち受け画面がそのままで、びくともしなかった。
+
+どこかで電話を借りて、実家に助けを求めるしかない。
+
+通りの先に、ひときわ大きな宿があった。
+玄関の黒板に、白いチョークで書いてある。
+
+『歓迎　　　　　様御一行』
+
+名前が入るはずの場所だけが、きれいに空いていた。
+予約の客もいないのなら、電話くらいは貸してもらえるだろう。
+
+@bg 宿の玄関・夜
+@amb - fade=1500
+
+引き戸を開けて、広い玄関に踏み入る。
+けれど、出迎えてくれる女将はいない。
+
+【僕】「すみません。どなたかいらっしゃいませんか」
+
+帳場の奥から、返事はない。
+僕の声だけが、広い玄関を寂しくさまよう。
+
+すると、玄関から続く廊下の突き当たり。
+
+@amb 大広間の笑い声 fade=600
+
+大広間らしき戸のすき間から、笑い声が聞こえた。
+大勢で酒を飲んで、騒いでいるような声。
+
+――よかった。人がいる。
+
+団体客でも入っているのだろう。
+盛り上がっているところ悪いが、ひと声かけさせてもらおう。
+
+靴を脱いで館内にあがり、大広間の戸をゆっくりと開けた。
+
+【僕】「取り込み中のところ、すみません。お電話を……」
+
+@amb -
+笑い声が、ぴたりと止んだ。
+
+@bg 宿の大広間・夜
+戸を開けた大広間には、誰もいなかった。
+広い畳に大人数の宴席が設けられているが、卓には誰もついていない。
+
+【僕】「……すみませーん」
+
+返事はない。
+蛍光灯がじじじっと音をたてる。しんとしていた。
+僕はなんとなく、音を立てないように戸を閉めた。
+
+@se 大広間の笑い声
+
+@bg 宿の玄関・夜
+閉めた瞬間。
+戸の向こうで、また、どっと笑い声が上がった。
+
+【僕】「…………」
+
+振り返らなかった。
+振り返ったら、何かを認めてしまう気がした。
+
+@bg 白鐘駅のホーム・夜
+@amb 雪の降る静かな環境音 fade=1500
+駅舎まで戻って、時刻表を確かめる。
+次の上りは――読めなかった。
+時刻の数字のところだけ、雪に濡れたみたいに、じわりとにじんでいる。
+
+【僕】「……どうするかな」
+
+@bg 駅前・夜
+駅舎を出て、駅前の広場まで戻る。
+
+吐いた息が白くにじんで、すぐに消える。
+ふと見上げると、通りの突き当たり、山の中腹に、ぽつりと明かりが見えた。
+寺だろうか。石段が、雪の中を上へ伸びている。
+
+人のいる場所に行きたかった。
+寺なら、大晦日の夜は誰かしらいるはずだ。
+……誰か、いてくれ。
+
+@bg 参道・夜
+
+雪を踏む音が、ぎしぎしとやけに大きく響く。
+途中で振り返ると、町の明かりがずいぶん下に見えた。
+石段には、僕の足跡だけが続いている。
+
+【僕】「……さむっ」
+
+@bg 本堂・夜
+
+石段を登りきると、赤茶けた瓦屋根の、古い本堂があった。
+
+境内にも、人の姿はなかった。
+灯籠には火が入っているのに、人の気配はまったく感じない。
+
+当て外れもいいとこだが、ここまできたのだ。お参りだけでもしていこう。
+
+賽銭箱に小銭を落として、手を合わせる。
+願いごとは、思いつかなかった。
+
+【僕】「……昔は、もっといろいろお願いしたいことがあった気がするんだけどな」
+
+目を開けた、そのときだった。
+
+@se 遠くの鐘の音
+
+ごおん、と。
+どこかで、鐘がひとつ鳴った。
+
+@fx white
+
+強烈な既視感に襲われる。
+
+――知っている。
+この雪の匂いも、本堂の軒の形も。
+本堂の脇から、さらに奥へ細い道が続いていることも。
+
+【僕】「……なんで」
+
+境内の鐘楼に目をやる。
+雪をかぶった鐘は、ぴくりとも揺れていなかった。
+
+来たことなんて、ないはずだった。
+それなのに足は、迷わずその道へ向かっていた。
+
+@bg 見晴らし台・夜
+@bgm 灯のテーマ
+@amb 雪の降る静かな環境音 fade=1500
+
+木立を抜けると、急に視界が開けた。
+雪に沈んだ町が、眼下に広がっている。
+
+ガス灯と宿の窓明かりが、ぽつぽつと雪の中に浮かんでいる。
+誰かが置き忘れた小さな火のようで、さっき下で見た「映え」よりも、ずっとしっくりきた。
+
+その景色の手前に、ベンチがひとつ。
+そこに、人が座っていた。
+
+@cg 序章・再会（後ろ姿）
+
+艶やかな黒髪に、雪のような真っ白な肌。
+夜に沈むような深い藍色のコートに、白いファーの襟が黒髪との境界線を際立たせる。
+
+こんな夜中に、こんな場所で、ひとりきりで。
+
+女性が、ベンチに腰掛けて町を見下ろしている。
+
+場違いなはずなのに、その佇まいは凛としていて、品の良さが滲み出ている。
+
+時が止まっているかのような、思わず息をのむくらい綺麗な光景だった。
+
+いつからそこにいたのだろう。
+本堂からここまでは雪に埋もれてしまったのか、足跡はひとつもなかった。
+
+そんなことを考えながらも、目の前の光景に見惚れていたのだろう。
+こちらに気づいたのか、彼女がゆっくりと、こちらを向く。
+
+@cg 序章・振り向き
+黒髪からのぞく目元は、吸い込まれそうな瞳に長いまつげ。
+年下とも年上ともとれる端正な顔立ちは、
+どこかつついたら壊れてしまいそうな儚さを感じさせる。
+
+彼女は、僕を見て、少しだけ目を見開いてから、
+ふわりと笑った。
+
+【？？？】「……やっと来た」
+
+@cg -
+@ch 微笑み
+
+【僕】「え？」
+
+その言葉の意味が、わからなかった。
+僕は、彼女を知らない。……知らない、はずだ。
+
+? 「……前に、どこかで会ったよね？」 => c1_a ; aff+=2
+? 「どうも。こんなところに人、いたんだ」 => c1_b
+
+*c1_a
+
+口にしてから、しまった、と思った。
+これでは、ひと昔前の安いナンパの常套句だ。
+
+@ch いたずらっぽい笑み
+
+【？？？】「さあ、どうだろうね」
+
+彼女は、はぐらかすように笑った。
+けれどその笑顔は、ほんの少しだけうれしそうに見えた。
+
+【？？？】「そういうの、都会ではやってるの？」
+
+【僕】「……はやってない。今のは忘れてくれ」
+
+【？？？】「やだ。覚えとく」
+
+初対面の相手に、弱みをひとつ握られた。
+
+@goto c1_join
+*c1_b
+
+人がいた。
+それだけのことに、膝から力が抜けるほど安堵している自分がいた。
+
+@ch 寂しげな微笑み
+
+【？？？】「……うん、いるよ。ずっと」
+
+彼女は一瞬だけ目を伏せてから、すぐに顔を上げた。
+
+@ch いたずらっぽい笑み
+
+【？？？】「なに、その顔。ひきつったような笑顔で」
+
+【僕】「……町に誰もいなかったからかな、驚いてる」
+
+【？？？】「ふうん。じゃあ、わたしがいて、よかったね」
+
+よかったね、と言われると、よかったような気がしてくる。
+
+*c1_join
+@if cleared goto c1_loop
+@goto c1_join2
+*c1_loop
+
+@ch 困り笑い
+
+【？？？】「……変なの」
+
+【僕】「何が」
+
+【？？？】「なんでだろうね。きみには、もう何回も『やっと』って言ってる気がする」
+
+【僕】「……初対面だけど」
+
+【？？？】「だよね。……うん、気のせい」
+
+*c1_join2
+
+@ch 微笑み
+
+【？？？】「きみ、電車で来たんでしょ。乗り過ごして」
+
+【僕】「……なんでわかるの」
+
+【？？？】「大晦日の夜中に、リュックしょって、ほっぺた真っ赤にして」
+
+【？？？】「こんな田舎の山の上まで来る人なんて、ほかにいないもん」
+
+ぐうの音も出なかった。
+
+【僕】「……赤いのは、寒いからだ」
+
+【？？？】「ふうん。そういうことにしといてあげる」
+
+【？？？】「次の電車、しばらく来ないよ」
+
+【僕】「……やっぱり、そうなんだ」
+
+思わず、肩が落ちる。
+
+地元の連中が恋人や家族とあったかい家で団欒のひと時を過ごす時間に、
+僕は知らない町の山の上で、
+ひとり寒さと寂しさに身体を震わせながら年を越すことになるらしい。
+
+【僕】「そっちは？　こんな時間に、こんなところで何してるの」
+
+【？？？】「待ち合わせ」
+
+【僕】「こんな夜中に？」
+
+@ch 困り笑い
+
+【？？？】「うん。……ずっと、すっぽかされてるけどね」
+
+冗談なのか、本気なのか。
+彼女は笑っていて、その顔からは、どちらとも読めなかった。
+
+大晦日の夜に、これだけ綺麗な女性を雪の山の上で長時間待たせる男。
+見たこともないそいつのことが、少しだけ腹立たしかった。
+
+【僕】「ふーん。ひどい彼氏さんだね」
+
+@ch いたずらっぽい笑み
+
+【？？？】「なに？　彼氏がいるか気になってるの？」
+
+たしかに、なにも彼氏と決まったわけではない。
+
+なのに決めつけて聞いたのは、それだけ彼女が綺麗で、
+世の男性が放っておくわけがないという先入観のせいだ。
+客観的な事実なだけで、そこに僕の感情はなかったはずだ。……たぶん。
+
+【僕】「はい？　違うけど？　年頃の女性が大晦日に人を待つなら恋人って相場でしょ」
+
+【僕】「別に気になってなんかないし」
+
+【？？？】「なに、その思春期丸出しの高校生みたいなリアクション。かわいいんだけど」
+
+彼女は意地の悪い笑顔でやじってくる。
+
+情けないことに、不覚にもかわいいなと思ってしまった。
+
+悟られないように、ムッとした顔をつくる。
+
+【？？？】「ごめん、ごめん。いじわるだったね。安心して、彼氏はいないから」
+
+なぜかほっとした。
+
+おそらく歳は近いが、年下であろう女性に会話の主導権を握られて感情を振り回される。
+
+悔しいが、どこかそのやりとりは心地よくも感じた。
+
+そうか。三十を過ぎると、こうしておじさん予備軍になっていくのか。
+……まだ予備軍で、おじさん本隊ではないよな？　そうであってくれ。
+
+@ch 微笑み
+
+【？？？】「ねえ。電車が来るまで、暇でしょ」
+
+【僕】「まあ、暇だけど」
+
+【？？？】「じゃあ、頼まれごと、してくれない？」
+
+【僕】「……知らない人の頼みは聞くなって、死んだばっちゃんに言われて育ったんで」
+
+【？？？】「じゃあ、名前を教えたら知り合いだね。おばあ様も許してくれるよ」
+
+【僕】「まあ……」
+
+【？？？】「……教えないけど」
+
+【僕】「なんでだよ」
+
+@ch 明るい笑顔
+
+思わず、半ば食い気味で声が出た。
+彼女は、くすくすと肩をゆらして笑った。
+
+その笑い声は、雪に吸いこまれて、ちゃんと消えていった。
+
+@ch いたずらっぽい笑み
+
+【？？？】「じゃあ、こうしよう」
+
+【？？？】「三つ、頼まれてくれたら。わたしの名前と、電車が来る時間、教えてあげる」
+
+【僕】「電車の時間なら、駅で見れば――」
+
+言いかけて、やめた。
+あの、にじんで読めない時刻表を思い出したからだ。
+
+【僕】「……なんで、三つ」
+
+【？？？】「除夜の鐘が鳴り終わるまでに、ちょうどいいくらいだから」
+
+【？？？】「それにね、わたし、身体が弱くて。あんまり歩けないの」
+
+@ch 困り笑い
+
+【？？？】「だから、きみに頼みたいな。……だめ？」
+
+きみに頼みたい。
+その言葉が、妙に耳に残った。
+
+仕事の連絡は、毎日山ほど来る。
+『修正お願いします』『至急で』『いい感じに』。
+誰がやってもいい頼みごとばかりで、僕でなければならない理由は、どこにもなかった。
+
+名指しで「きみに」と頼まれたのは、いつ以来だろう。
+……二軒目の誘いを断られた夜だから、余計に沁みるのかもしれない。
+
+決してこの子に絆されたからではない。と思いたい。
+
+【僕】「……三つだけな」
+
+@ch 明るい笑顔
+
+【？？？】「やった」
+
+彼女は、子どもみたいに小さく手をたたいた。
+
+その様子をみて口元がゆるんでしまう。
+
+……まあ、いいか。
+どうせ、電車は来ないのだ。
+
+# 第1章「緑のマフラー」
+
+@bg 見晴らし台・夜
+@bgm 灯のテーマ
+@amb 雪の降る静かな環境音 fade=1500
+@ch 微笑み
+
+【僕】「それで、ひとつ目は」
+
+【？？？】「マフラー。緑のマフラーをもってきてほしい」
+
+@ch 明るい笑顔
+
+【？？？】「あったかいやつ。駅の待合室にあると思うんだ」
+
+【僕】「……駅の？　なんでそんなとこに」
+
+【？？？】「なんでだろうね。でも、あるよ。たぶん」
+
+答えになっていない。
+クライアントの「いい感じに」と、いい勝負だ。
+
+【僕】「マフラーくらい、どこかで買えば――」
+
+@ch いたずらっぽい笑み
+
+【？？？】「お店、どこも閉まってるよ。それに、あの緑のマフラーがいいの」
+
+【僕】「……こだわりが強い」
+
+【？？？】「そうだよ。わたし、色にはうるさいんだから」
+
+色にうるさい依頼主。
+年の瀬に、仕事でもいちばん聞きたくない言葉だ。
+
+【僕】「ちなみに、どのくらいの緑？　深緑とか、若草色とか、エメラルドとか」
+
+@ch 驚き
+
+【？？？】「……え、そんなにあるの？」
+
+【僕】「あるよ。仕事柄、緑だけで三十種類は言える」
+
+@ch いたずらっぽい笑み
+
+【？？？】「うわあ。そういうの、ちょっと面倒くさい人って言われない？」
+
+【僕】「……言われる。主に打ち合わせで」
+
+【？？？】「ふふ。じゃあ、きみが緑だと思ったやつで、いいよ」
+
+色にうるさいんじゃなかったのか。
+言い返そうとしたが、やめた。たぶん、また言い負かされる。
+
+彼女はそれで話はおしまい、とでもいうように、雪の町へ目を戻した。
+
+【僕】「……わかった。行ってくる」
+
+@ch 微笑み
+
+【？？？】「うん。いってらっしゃい」
+
+いってらっしゃい、なんて、ずいぶん久しぶりに言われた気がする。
+
+@ch -
+@bg 参道・夜
+@bgm -
+@se 雪を踏む音
+
+来た道を戻る。
+石段には、さっき登ってきた僕の足跡が、そのまま残っていた。
+それだけのことに、少しほっとした。
+
+【僕】「……なんで引き受けてるんだろうな、僕」
+
+知らない町で、知らない人の頼みごと。
+断ればよかった。
+それでも足が止まらないのは、たぶん、ほかにやることがないからだ。
+
+……それと、あの「だめ？」のせいだ。
+あれは、ずるい。
+
+決して、あの子に絆されたわけではない。
+繰り返しになるが、そう思いたい。二回目なのが、もう怪しい。
+
+@bg 白鐘駅の待合室・夜
+@amb 石油ストーブの燃える音
+
+待合室の戸を開けると、暖かい空気がふわりと流れてきた。
+石油ストーブが、赤々と燃えている。
+
+さっきホームに降りたときには、こんな明かりはなかったはずだ。
+
+【僕】「……すみません。誰か、いますか」
+
+返事はない。
+長椅子にも、切符売り場の小窓の向こうにも、人の姿はなかった。
+ストーブの上のやかんだけが、しゅんしゅんと湯気を立てている。
+
+【僕】「つけっぱなし、か。……危ないな」
+
+火の用心という言葉は、この町では大晦日も休みらしい。
+
+窓口の奥で、小さなラジオが鳴っていた。
+
+『……今夜は、山沿いを中心に雪。今夜は、山沿いを中心に雪……』
+
+天気予報らしい。
+同じ一文を、何度も、何度も、くり返している。
+日付も、明日の天気も、一度も言わなかった。
+
+壁には、駅の名前が入ったカレンダーが掛かっていた。
+十二月のページ。
+一日から三十一日まで、全部の日に、赤い×がついている。
+
+最後の×だけ、インクがまだ乾いていないみたいに、てらてらと光っていた。
+
+【僕】「…………」
+
+見なかったことにした。
+大人になって身につけたいちばん便利な技術は、たぶんこれだ。
+
+入り口の脇に、木のコート掛けがあった。
+掛かっているのは、緑のマフラーと、青い手袋と、白い耳あて。
+どれも、誰かが置き忘れたものらしい。
+
+@if !cleared goto c2_pre
+
+緑のマフラー、か。
+なぜだろう。あの子の言う色を、そのまま信じていいのか、少しだけ迷う。
+
+コート掛けの横には、小さな忘れ物棚もあった。
+傘、軍手、片方だけの手袋。その奥に、赤いマフラーと、紺のマフラーが一本ずつ。
+
+@if !pk_c2_green goto c2_m_c2_green
+深い緑のマフラーの毛玉。その手ざわりを、指が先に覚えていた。
+*c2_m_c2_green
+@if !pk_c2_glove goto c2_m_c2_glove
+青い手袋の、子ども用の小ささを、なぜか指が覚えていた。
+*c2_m_c2_glove
+@if !pk_c2_ear goto c2_m_c2_ear
+白い耳あてをかぶったときの、綿の向こうの静けさ。……知っている。
+*c2_m_c2_ear
+
+*c2_pre
+? 緑のマフラー => c2_green
+? 青い手袋 => c2_glove
+? 白い耳あて => c2_ear
+?[cleared] 忘れ物棚の、赤いマフラー => c2_shelf
+?[cleared && !dz2] 忘れ物棚の、紺のマフラー => c2_decoy
+*c2_glove （青い手袋を選んだ場合）
+毛糸の、青い手袋。
+試しに手を入れてみると、指が三本しか入らなかった。子ども用だ。
+
+三十を過ぎた男が、誰もいない待合室で子どもの手袋にむりやり指をねじこんでいる。
+この光景だけは、誰にも見られてはいけない。
+
+【僕】「……いや、頼まれたのはマフラーだった」
+
+手袋を外そうとして、気づく。
+手袋の内側が、ほんのりと温かかった。
+ついさっきまで、小さな誰かがはめていたみたいに。
+
+僕はそれを、そっとコート掛けに戻した。
+……持ち主が取りに来たとき、冷えていないといいな、などと思いながら。
+
+@goto c2_green
+*c2_ear （白い耳あてを選んだ場合）
+ふわふわの、白い耳あて。
+酔いの残った頭というのは恐ろしいもので、気づけば僕はそれを自分の耳にかぶせていた。
+
+音が、遠くなる。
+ストーブの燃える音も、ラジオの声も、綿の向こうに沈んでいく。
+
+その静けさの奥で。
+
+『……あったかい』
+
+女の子の声が、した気がした。
+
+【僕】「っ……！」
+
+慌てて耳あてを外す。
+待合室には、ストーブとラジオの音が戻ってきた。もちろん、誰もいない。
+
+【僕】「……いや、頼まれたのはマフラーだった。うん」
+
+誰にともなく言い訳して、耳あてを元の場所に戻した。
+心臓が、酔いとは別の理由でばくばくしている。
+*c2_green （合流）
+
+緑のマフラーを手に取った。
+少し毛玉のある、深い緑のマフラーだった。
+三十種類の緑で言えば……いや、やめておこう。面倒くさい人だと思われる。
+
+持ち主には悪いけれど、借りていくことにする。
+*c1_leave （合流）
+
+【僕】「……あとで、返しに来ます」
+
+誰もいない待合室にそう断ってから、外に出た。
+背中で、ラジオがまた「今夜は」と言った。
+
+@goto c1_street
+*c2_decoy （2周目以降：紺のマフラーを選んだ場合）
+@set dz2=1
+忘れ物棚の、紺のマフラーを手に取る。
+……違う。理由はわからないけれど、これじゃない。
+
+そっと棚に戻して、もう一度、見回す。
+@goto c2_pre
+*c2_shelf （2周目以降：赤いマフラーを選んだ場合）
+@set red=1
+忘れ物棚の、赤いマフラーを手に取る。
+少し色あせて、きちんとたたんで置かれていた。
+
+【僕】「……赤、か」
+
+頼まれたのは緑だ。
+けれど、なぜか目が離せなかった。
+少し色あせた、どこにでもありそうな赤いマフラー。
+
+迷った末に、赤いマフラーだけを手に取った。
+緑のマフラーは、コート掛けに残したまま。
+
+依頼主の指定を無視して、別の色を納品する。
+仕事なら、始末書ものだ。
+@goto c1_leave
+*c1_street
+
+@amb -
+@bg 商店街・夜
+@se 自動販売機の作動音
+
+寺へ戻る途中、酒屋の前で自動販売機が光っていた。
+店は閉まっているのに、自販機だけは律儀に動いている。
+
+この町で唯一、まともに働いている存在かもしれない。
+年末に働いている者同士、妙な親近感がわく。
+
+【僕】「年越しだし、な」
+
+温かい甘酒が、百二十円。
+……安いな。十年は前の値段だ。
+
+二本買った。
+ガタン、と落ちてきた缶は、手袋越しでも熱かった。
+
+@amb 当たりの電子音
+
+ピピピ、と電子音が鳴った。
+当たりつき、だったらしい。小さな窓に、数字が四つ並んでいる。
+
+『4』『4』『4』――
+
+最後のひとつが、くるくると回り続けている。
+止まらない。いつまで待っても、止まらない。
+
+【僕】「……もう一本は、いいです」
+
+人生で初めて、当たりを辞退した。
+背中で、電子音がいつまでも鳴っていた。
+
+@amb - fade=2000
+
+@bg 見晴らし台・夜
+@bgm 灯のテーマ
+@amb 雪の降る静かな環境音 fade=1500
+
+見晴らし台に戻ると、彼女はさっきと同じ場所に、同じ姿勢で座っていた。
+膝の上で組んだ指の形まで、同じに見えた。
+@if red goto c1_red
+
+【僕】「これで合ってる？」
+
+緑のマフラーを差し出す。
+
+@ch 微笑み
+
+彼女はそれを、両手で受け取った。
+受け取って、そのまま、指先が止まった。
+ほんの一瞬。見間違いかと思うくらいの。
+
+@ch 困り笑い
+
+【？？？】「……うん」
+
+彼女はマフラーを胸に抱いて、いつもより少しだけ長く笑った。
+いつもより、なんて言えるほど、彼女を知っているわけでもないのに。
+
+【？？？】「ありがとう。……これで、大丈夫」
+
+何が大丈夫なのか。
+聞こうとして、やめた。
+仕事でも、こういう「大丈夫です」の先は、たいてい聞かないほうがいい。
+
+【僕】「巻かないの？」
+
+@ch いたずらっぽい笑み
+
+【？？？】「巻いてほしいの？」
+
+【僕】「……いや、寒いだろうと思って」
+
+【？？？】「ふうん。きみが巻いてくれるなら、巻こうかな」
+
+【僕】「巻かない。自分で巻け」
+
+【？？？】「えー。けち」
+
+彼女はくすくす笑って、マフラーを膝の上に置いた。
+結局、巻かなかった。
+@goto c1_amazake
+*c1_red （2周目以降：赤いマフラーを持ってきた場合・渡す場面の差し替え）
+
+【僕】「緑じゃないけど……これ、かな」
+
+赤いマフラーを差し出した瞬間、彼女の顔が、ぱっと明るくなった。
+
+@ch 明るい笑顔
+
+【？？？】「……これ。これだよ」
+
+彼女はマフラーを受け取ろうとして、ふと、その手を止めた。
+
+@ch いたずらっぽい笑み
+
+【？？？】「ねえ。……巻いて？」
+
+【僕】「は？　自分で巻けるだろ」
+
+【？？？】「巻けるけど。きみに巻いてほしいの」
+
+@ch 照れ
+
+【？？？】「……だめ？」
+
+出た。今夜二度目の「だめ？」だ。
+これを言われると、どうにも断れない。
+
+観念して、マフラーを広げる。
+彼女の首に、そっと回す。
+
+【？？？】「んっ……」
+
+【僕】「っおい、へんな声をだすなよ」
+
+【？？？】「ごめん、くすぐったくってさ」
+
+年甲斐もなくドギマギする。
+
+悟られないよう平静を装い、ぐるり、と、もうひとまわり。
+
+不思議と、手が迷わなかった。
+初めてのはずなのに、指が、巻き方を覚えている。
+その感触に――
+
+@fx white
+@cg 高校時代、ベンチでマフラーを巻く
+
+――寒い日だった。
+このベンチで、震えている人がいた。
+僕は自分のマフラーをほどいて、その人の首に、ぐるぐると巻いた。
+
+『……あったかい』
+
+そう言って笑った人の顔は、まだ、思い出せない。
+
+@cg -
+@set mf=1
+@ch 赤いマフラー差分・微笑み
+
+【？？？】「……あったかい」
+
+さっき浮かんだ声と、まったく同じ言葉だった。
+
+【僕】「それ、僕の……？」
+
+【？？？】「さあ。どうだろうね」
+
+彼女はマフラーに顔をうずめて、笑った。
+@frag 1 出会い
+*c1_amazake （合流）
+
+【僕】「あと、これ。甘酒。あったかいから」
+
+@ch 驚き
+
+【？？？】「わたしに？」
+
+【僕】「ほかに誰がいるんだよ」
+
+@ch いたずらっぽい笑み
+
+【？？？】「……頼まれてないのに、買ってきてくれたんだ」
+
+【僕】「ついでだよ、ついで。自分のを買うついで」
+
+【？？？】「ふうん。ついでに、二本」
+
+【僕】「……当たりが出そうだったから」
+
+出たけど辞退した、とは言わなかった。
+話がややこしくなる。
+
+@ch 照れ
+
+彼女は缶を両手で包みこんで、
+「……あったかいね」
+と、それだけ言った。
+
+プルタブには、指をかけなかった。
+
+? 「……あったかいなら、よかった」 => c3_a ; aff+=1
+? 「冷めるよ」 => c3_b
+*c3_a （「……あったかいなら、よかった」を選んだ場合）
+@ch 微笑み
+
+【？？？】「うん。……よかった」
+
+彼女は缶をそっと頬に当てて、目を細めた。
+猫がストーブの前で溶けているときの顔に、少し似ていた。
+
+【？？？】「きみ、優しいね」
+
+【僕】「百二十円で優しいって言われるなら、安いもんだ」
+
+【？？？】「値段の話じゃないよ。……あ、照れてる」
+
+【僕】「照れてない。寒いだけだ」
+
+【？？？】「さっきも、それ言ってた」
+
+彼女の前では、寒さが言い訳として機能しないらしい。
+
+@goto c3_join
+*c3_b （「冷めるよ」を選んだ場合）
+@ch 困り笑い
+
+【？？？】「いいの。こうしてるのが、好きなんだ」
+
+【僕】「飲まないなら、なんで受け取ったんだよ」
+
+【？？？】「だって、きみがくれたから」
+
+【僕】「……」
+
+【？？？】「あれ。黙っちゃった」
+
+【僕】「……甘酒が熱くて、舌をやけどしただけだ」
+
+【？？？】「まだ開けてないのに？」
+
+百二十円の缶ひとつで、こっちが完全に言い負かされている。
+*c3_join （合流）
+
+隣に腰を下ろして、自分の缶を開ける。
+甘くて、少しだけしょうがの匂いがした。
+
+【？？？】「甘いものといえばさ。お菓子の箱のふたに、ときどき天使の絵がついてるの、知ってる？」
+
+【？？？】「金色の天使は、一枚で、おもちゃの詰まった缶がもらえるんだって」
+
+【？？？】「わたし、一回も見たことない」
+
+【僕】「金は、僕も見たことない。銀なら、四枚まで集めた」
+
+【僕】「……あと一枚が、どうしても出なかったんだよな」
+
+【？？？】「あと一枚かあ」
+
+彼女は、くすっと笑った。
+
+【？？？】「惜しいね。そういうのが、いちばん悔しいやつだ」
+
+……あと一枚、か。
+口の中で、その言葉をもう一度転がした。
+
+【僕】「そういえば、名前」
+
+@ch いたずらっぽい笑み
+
+【？？？】「三つ終わったら、って言ったでしょ。まだ、ひとつ目」
+
+【僕】「……ちゃっかりしてるな」
+
+【？？？】「それに、先に教えたら、きみ、すぐ帰っちゃいそうだし」
+
+【僕】「帰れるなら、帰りたいんだけど」
+
+【？？？】「ほらね」
+
+彼女は、なぜか得意そうだった。
+
+@ch 微笑み
+
+【？？？】「ねえ。きみは、いつもどうやって年越ししてるの」
+
+【僕】「東京で？　仕事して、気づいたら年が明けてる」
+
+【？？？】「おそば、食べないの？」
+
+【僕】「コンビニのカップのやつ。お湯入れて、三分待って、その間にメール返して」
+
+@ch 困り笑い
+
+【？？？】「……さみしい」
+
+【僕】「ほっとけ」
+
+【？？？】「彼女とか、いないの？」
+
+【僕】「……さっきの仕返しか」
+
+【？？？】「なんのこと？　わたしは純粋に気になっただけ」
+
+【僕】「いない。いたら、大晦日にわざわざ実家に帰省なんてしない。そして、ここにもいない」
+
+@ch 微笑み
+
+【？？？】「あ、そっか。……ふふ、そっかあ」
+
+なぜ、ちょっとうれしそうなんだ。
+人の不幸を喜ぶタイプには見えないのだが。
+
+@ch 困り笑い
+
+【？？？】「でも、わたしはね、年越しって、したことないんだ」
+
+【僕】「したことない人、いないだろ」
+
+【？？？】「起きてたことがない、ってこと。身体のこともあって、夜は早く寝なさいって、うち、厳しかったから」
+
+【？？？】「除夜の鐘も、いつもお布団の中で聞いてた。夜中の初詣なんて、夢のまた夢」
+
+【僕】「箱入り娘だ」
+
+@ch いたずらっぽい笑み
+
+【？？？】「そうだよ。こう見えて、けっこういいとこのお嬢さんなんだから」
+
+【僕】「……こう見えても何も、見たまんまだけど」
+
+【？？？】「……それ、ほめてる？」
+
+【僕】「さあ、どうだろうね」
+
+@ch 驚き
+
+【？？？】「あ、真似した」
+
+彼女の口ぐせを、そっくり返してやった。
+ほんの少しだけ、胸がすっとした。
+
+@ch 微笑み
+
+【？？？】「……今日が、初めての年越しだ」
+
+彼女は、山の上のほうを見上げた。
+本堂の屋根の向こうに、黒い鐘楼の影が見える。
+
+【？？？】「ねえ。東京って、星、見える？」
+
+【僕】「見えない。……いや、どうだろう」
+
+見えないのか、見ていないのか。
+最後に夜空を見上げたのがいつだったか、思い出せなかった。
+
+【僕】「……見上げてないから、わからない」
+
+【？？？】「じゃあ、今、見上げてみたら」
+
+言われるままに、顔を上げる。
+雪を降らせる雲のすき間に、星がひとつだけ、にじんでいた。
+
+【僕】「……ひとつだけ見える」
+
+【？？？】「ひとつあれば、十分だよ」
+
+ふと、視線を下に戻すと、彼女がベンチから身を乗り出していた。
+
+たじろぐ間もなく、その目が、僕の手元をのぞきこむ。
+
+【？？？】「きみの手、絵を描く人の手だね」
+
+【僕】「……え？」
+
+思わず、自分の手を見る。
+右手の中指の、ペンだこ。
+今はもう、マウスとペンタブレットくらいしか握っていないのに。
+
+リュックの底には、高校のころから使っている色鉛筆が入っている。
+青と黄色の二本だけが、ほかよりずっと短い。
+もう何年も、缶のふたを開けてすらいない。お守りみたいなものだ。
+
+【僕】「……仕事で、ちょっとね」
+
+【？？？】「そっか」
+
+それだけだった。
+なぜわかったのか、彼女は言わなかったし、僕も聞かなかった。
+
+雪の町のずっと向こうで、風が、木の枝から雪を払い落とす音がした。
+
+# 第2章「ピンクのスケッチブック」
+
+@bg 見晴らし台・夜
+@bgm 灯のテーマ
+@amb 雪の降る静かな環境音 fade=1500
+@ch 微笑み
+
+甘酒の缶が、手の中でゆっくりぬるくなっていく。
+彼女は、まだ僕の手を見ていた。
+
+【？？？】「ねえ。わたしもね、絵、描くんだ」
+
+【僕】「へえ」
+
+@ch 照れ
+
+【？？？】「……下手だけどね」
+
+彼女は少し照れたように笑って、膝の上で指を組んだ。
+
+【？？？】「そうだ、ふたつ目。スケッチブック、取ってきてくれないかな。ピンクの表紙の」
+
+【？？？】「商店街の、雑貨屋さんにあるはずなの」
+
+【僕】「……また、なんでそんなとこに」
+
+【？？？】「なんでだろうね」
+
+さっきと同じ答えだった。
+笑っているのに、どこか遠くを見ているような顔で。
+
+【僕】「わかったよ。ピンクのスケッチブックな」
+
+@ch いたずらっぽい笑み
+
+【？？？】「ピンクだよ。ちゃんとした、ピンク」
+
+【僕】「ちゃんとしてないピンクがあるのか」
+
+【？？？】「あるよ。世の中、ちゃんとしてないものだらけだもん」
+
+【僕】「……ピンクも三十種類言おうか？」
+
+【？？？】「それは、いい」
+
+即答だった。
+少なくとも今夜の僕のまわりは、ちゃんとしていないものだらけだ。
+
+@ch -
+@bg 参道・夜
+@bgm -
+@se 雪を踏む音
+
+石段を下りかけて、足が止まった。
+
+足跡が、なかった。
+さっき僕が登って、下りて、また登ってきたはずの石段。
+そこに、ひとつの足跡も残っていない。
+
+まっさらな雪が、何事もなかったように、一段一段を覆っていた。
+まるで、今夜はまだ誰もここを通っていませんよ、とでも言うみたいに。
+
+【僕】「……降ったのか？　この短い間に？」
+
+空を見上げる。
+雪は、さっきと同じように、静かに降っているだけだった。
+これだけで、足跡が全部埋まるとは思えない。
+
+【僕】「……いや。考えるのはやめよう」
+
+声に出すと、少しだけましになった。
+僕は、自分の足跡をつけ直すみたいに、一段ずつ、ゆっくりと下りた。
+
+@bg 商店街・夜
+商店街は、相変わらずしんとしていた。
+店の明かりはついている。看板も灯っている。
+それなのに、人の姿だけがどこにもない。
+
+【僕】「……年越しって、こんなに静かなもんだっけ」
+
+@amb 遠くから聞こえるテレビの音 fade=800
+食堂の前を通ると、ガラス戸の向こうで、分厚いブラウン管のテレビがついていた。
+テレビの上には、レースの敷物と、木彫りの熊。
+
+毎年恒例の、年越しの歌番組だ。
+流れているのは、懐かしい曲だった。高校のころ、ラジオで何度も聞いたような。
+
+【僕】「ヒット曲メドレーでもやってんのか」
+
+テレビの前のテーブルに、年越しそばのどんぶりがひとつ。
+湯気が立っている。
+箸が、どんぶりの上にきちんと渡してある。
+
+食べようとしたところで、ふと席を立った。
+そんなふうに見えた。
+なのに、店の中には誰もいない。
+
+【僕】「……そば、のびるぞ」
+
+@amb 雪の降る静かな環境音 fade=1500
+誰に言うでもなくつぶやいて、
+色あせた温泉まんじゅうののぼりの前を通り過ぎた。
+
+@bg 旧家の門・夜
+
+通りの外れに、大きな門構えの家があった。
+古い旧家らしい。黒い瓦に、雪が厚く積もっている。
+門の脇に、白い紙が一枚、貼られていた。
+
+『忌中』
+
+大晦日に。
+胸の奥が、少しだけ冷たくなった。
+酒の火照りが、そこだけ抜けていく。
+@if cleared goto c6
+*c6_no
+
+目をそらして、足を速める。
+
+@goto ch2_shop
+*c6 （2周目以降のみ）
+? 表札を確かめる => c6_look
+? 目をそらす => c6_no
+*c6_look （「表札を確かめる」を選んだ場合）
+門の前で足を止めて、表札を見上げる。
+雪をかぶった、古い木の表札。
+
+『白露』
+
+……しらつゆ。
+どこかで聞いたような気がした。けれど、思い出せなかった。
+
+小さく頭を下げて、その場を後にした。
+
+*ch2_shop （合流）
+
+@bg 雑貨屋・夜
+@amb - fade=800
+
+雑貨屋の戸は、鍵がかかっていなかった。
+閉め忘れたまま、店の人だけがいなくなったみたいだった。
+
+【僕】「……開いてる。すみません、ちょっと見せてもらいます」
+
+返事はない。
+棚には、文房具や日用品が、うっすらほこりをかぶって並んでいた。
+
+レジ横に、色あせたスーパーボールのくじ。
+……まだあるのか。小学生のころ、いちばん大きいのが当たるまで粘ったっけ。
+
+レジの後ろの柱に、日めくりカレンダーが掛かっている。
+
+『十二月三十一日』
+
+その足元に、ちぎった紙が何枚も落ちていた。
+
+一枚、拾ってみる。『三十一日』。
+もう一枚。『三十一日』。
+もう一枚。……『三十一日』。
+
+【僕】「…………」
+
+全部、そっと元の場所に戻した。
+なんとなく、そうしたほうがいい気がした。
+
+【僕】「……ピンク、ピンク。ちゃんとしたピンク」
+
+わざと声に出して、棚を見て回る。
+@if !cleared goto c5_pre
+
+ピンクの表紙。……前にも、こうして探した。
+あのときも、色が、どこか少しずれていたような。
+
+棚の奥には、こげ茶の表紙のスケッチブックと、金色の缶。
+缶のふたが少し浮いて、すき間から、灰色の表紙がのぞいていた。
+
+@if !pk_c5_pink goto c5_m_c5_pink
+棚の真ん中で、ピンクの表紙がこっちを向いている。その置き方まで、知っていた。
+*c5_m_c5_pink
+@if !pk_c5_grav goto c5_m_c5_grav
+銀色の水着の表紙。……前にも、これをピンクだと言い張りかけた気がする。
+*c5_m_c5_grav
+@if !pk_c5_nenga goto c5_m_c5_nenga
+見たこともない干支の年賀状。その値札にも、見覚えがあった。
+*c5_m_c5_nenga
+
+*c5_pre
+? ピンクのスケッチブック => c5_pink
+? 銀色の水着が映えるグラビア雑誌 => c5_grav
+? エメラルドグリーンの年賀状セット => c5_nenga
+?[cleared] 棚の奥の、灰色のスケッチブック => c5_can
+?[cleared && !dz5] 棚の奥の、こげ茶のスケッチブック => c5_decoy
+*c5_grav （グラビア雑誌を選んだ場合）
+
+表紙では、銀色の水着の女の子が、まぶしそうに笑っていた。
+小麦色の肌によく映える、うん、これは映えている。
+
+銀色は、光の加減で、ピンクにも灰色にも見える。
+つまり見方によっては、これもピンクなのではないだろうか。
+
+【僕】「……いや、違うだろ」
+
+自分で自分につっこんで、そっと棚に戻した。
+こんなところ、誰かに見られたら――いや、誰もいないんだった。
+
+そのはずなのに、背中に視線を感じた気がした。
+もし今のを見晴らし台にいる彼女に知られたら、なんと言われるだろう。
+……「思春期丸出し」の再来だ。それだけは避けたい。
+
+@goto c5_pink2
+*c5_nenga （年賀状セットを選んだ場合）
+エメラルドグリーンの地に、干支の絵がついた年賀状のセット。
+……そういえば、今年は一枚も書いていない。去年もだ。おととしも、たぶん。
+
+裏返すと、値札に印刷された干支が、なぜか今年のものではなかった。
+来年のでも、去年のでもない。というか、見たこともない。
+
+猿の顔をした、たぬきにちかい体、手足は虎のようで、蛇のような尻尾もおまけについている。
+なんとも不気味な動物で、見るのをやめた。
+
+【僕】「これでもない、と」
+
+@goto c5_pink2
+*c5_pink （ピンクのスケッチブックを選んだ場合）
+棚の真ん中に、ピンクの表紙のスケッチブックが一冊だけ、表を向けて置かれていた。
+まるで、僕が来るのを待っていたみたいに。
+
+【僕】「……話が早くて助かるよ」
+
+あまりにも、すんなり見つかりすぎた。
+それはそれで、少し怖い。
+*c5_pink2 （合流）
+
+ピンクの表紙のスケッチブックを手に取った。
+値札がついたままの、新品だった。
+
+【僕】「……これで合ってるのか？」
+
+レジの横に、千円札を一枚置いていく。
+誰が受け取るのかは、わからないけれど。
+
+@goto ch2_return
+*c5_decoy （2周目以降：こげ茶のスケッチブックを選んだ場合）
+@set dz5=1
+棚の奥の、こげ茶の表紙のスケッチブックを手に取る。
+……違う。あの子が言いたかったのは、たぶんこの色じゃない。
+
+そっと棚に戻して、もう一度、見回す。
+@goto c5_pre
+*c5_can （2周目以降：灰色のスケッチブックを選んだ場合）
+@set gray=1
+棚のいちばん奥の、金色の缶を引き寄せる。
+子どものころ、あと一枚の銀の天使で届くはずだった、あの缶に似ている。
+
+【僕】「……懐かしいな、これ」
+
+ふたを開けると、中に一冊のスケッチブックが入っていた。
+灰色の表紙。角はすり切れて、少し波打っている。
+けれど、大事にしまわれていたことは、ひと目でわかった。
+*ch2_return （合流）
+
+@bg 商店街・夜
+@amb 遠くから聞こえるテレビの音
+
+帰り道、また食堂の前を通る。
+テレビは、さっきと同じような曲を流していた。
+同じ歌手が、同じようなところで、同じように笑っている。
+
+テーブルの上のそばも、まだ湯気を立てていた。
+さっきと同じ量の、さっきと同じ形の湯気だった。
+のびてもいない。冷めてもいない。
+
+【僕】「……まだやってるのか？」
+
+テレビのことを言ったのか、そばのことを言ったのか、それとも他のことなのか。
+自分でもわからなかった。
+
+@amb -
+@bg 見晴らし台・夜
+@bgm 灯のテーマ
+@amb 雪の降る静かな環境音 fade=1500
+
+彼女は、また同じ場所に、同じ姿勢で座っていた。
+@if gray goto c5_gray_give
+
+【僕】「ピンクのスケッチブック。……新品しかなかったけど」
+
+@ch 微笑み
+
+【？？？】「……ありがとう。ちゃんとしたピンクだ」
+
+【僕】「ちゃんとしてないピンクとの違いは、最後までわからなかったけどな」
+
+【？？？】「ふふ。それは、ないしょ」
+
+彼女はスケッチブックを受け取って、大事そうに胸に抱えた。
+表紙を一度だけ指でなでて、それきり、開こうとはしなかった。
+
+【僕】「描かないの？　色鉛筆ならあるけど」
+
+@ch 寂しげな微笑み
+
+【？？？】「……うん。今は、いいの」
+
+@ch いたずらっぽい笑み
+
+【？？？】「そのかわり、きみが描いて」
+
+【僕】「は？」
+
+【？？？】「最初のページ。きみに描いてほしいな。……だめ？」
+
+また、それだ。
+わかっていても、この「だめ？」には逆らえない。
+
+【僕】「……何を描けばいいの」
+
+【？？？】「なんでもいいよ。目の前にあるもの」
+
+目の前にあるもの。
+雪の町。ベンチ。それから――
+
+リュックから、しばらく触っていない色鉛筆を取り出す。
+芯は丸くなっていたけれど、描けないほどじゃない。
+
+最初の線を引くのに、少しだけ時間がかかった。
+誰にも直されない線を引くのは、ずいぶん久しぶりだった。
+
+一本引いたら、あとは手が勝手に動いた。
+町の明かり。ベンチの背もたれ。
+そこに座る、黒い髪の横顔。
+
+@ch 驚き
+
+【？？？】「……え、待って。わたし？」
+
+【僕】「目の前にあるもの、って言ったろ」
+
+@ch 照れ
+
+【？？？】「そ、そういう意味じゃなくて……！」
+
+彼女は両手で顔を覆った。
+指のすき間から、ちらちらとこちらをのぞいている。
+
+【僕】「動くな。描きにくい」
+
+【？？？】「動くよ。恥ずかしいもん」
+
+【僕】「さっきまで、ずっと同じ姿勢で座ってたくせに」
+
+【？？？】「……それとこれとは、別」
+
+【僕】「あれ。照れてる？」
+
+【？？？】「……照れてない。寒いだけ」
+
+【僕】「それ、さっき僕が言ったやつだろ」
+
+【？？？】「…………いじわる」
+
+……もっとも、こっちの耳も、たぶん同じくらい赤い。
+
+ほんの数分の、雑なスケッチだった。
+修正指示も、締め切りもない、誰のためでもない落書き。
+それでも彼女は、出来上がったページを、ずいぶん長いあいだ眺めていた。
+
+@ch 微笑み
+
+【？？？】「……やっぱり、きみの絵だ」
+
+【僕】「やっぱり、って」
+
+【？？？】「なんでもない」
+@goto ch2_tokyo
+*c5_gray_give （2周目以降：灰色のスケッチブックを持ってきた場合・渡す場面の差し替え）
+
+【僕】「ピンクじゃないけど……これ、かな」
+
+@ch 驚き
+
+彼女の目が、大きく見開かれた。
+
+【？？？】「……見つけて、くれたんだ」
+
+彼女は、僕に見せるようにページを開いた。
+雪の町。見晴らし台。ベンチ。
+青と黄色ばかりで描かれた、つたない線の景色が、ページをめくるたびに続いていく。
+
+――知っている。
+この線は、僕の線だ。
+
+@fx white
+
+@cg 高校時代、見晴らし台のベンチでスケッチブックに描く主人公
+
+――休みの日になると、自転車で一時間半。
+峠をふたつ越えた先の、名前も気にしたことのない町まで。
+誰も僕を知らない場所で、ただ、描いていたかった。
+
+マフラーを巻いたあの日から、ベンチの端に、その人がいるようになった。
+僕が描いて、その人が見ている。
+青と黄色の色鉛筆ばかりが、どんどん短くなっていった。
+
+ある日、こっそり、その人の横顔を描いた。
+冬休みが近づいて、峠の道に雪が積もりはじめたころだった。
+
+『預かってて。次に来たとき、続きを描くから』
+
+『うん。約束ね』
+
+名前を聞いたのは、たしか、その日だった。
+その人は、ちゃんと答えてくれたはずなのに――
+その声だけが、どうしても、思い出せない。
+
+@cg -
+
+最後のページで、手が止まった。
+ベンチに座る、女の人の横顔。
+
+彼女は何も言わずに、そのページを見つめていた。
+@frag 2 一緒に過ごした時間
+*ch2_tokyo （合流）
+
+@ch 微笑み
+
+【？？？】「きみは？　東京では、どんな絵を描いてるの？」
+
+【僕】「……絵、っていうか」
+
+広告のデザインだ。
+クライアントが「今っぽい色」と言えば、今っぽい色に変える。
+「もっと映える色」と言われれば、映える色に変える。
+
+自分がいいと思った色が、そのまま残ることは、ほとんどない。
+
+【僕】「お願いされたぬりえを、たんたんと指示通り色塗りするような仕事だよ」
+
+どんな顔をして、返事をしたのだろう。
+
+彼女は、心配そうに顔をのぞきこんでくる。
+
+【？？？】「そうなんだ……大丈夫？　つらくない？」
+
+? 「……正直、しんどい」 => c4_a ; aff+=2
+? 「まあ、順調だよ」 => c4_b
+*c4_a （「……正直、しんどい」を選んだ場合）
+口に出してから、自分で驚いた。
+誰にも言ったことがなかったのに。
+居酒屋で同級生に垂れ流した愚痴とは、たぶん、違う種類の言葉だった。
+
+【？？？】「そっか。……言えて、えらいね」
+
+子どもをほめるみたいな言い方だった。
+なのに、少しも嫌じゃなかった。
+
+【僕】「……三十過ぎて、えらいねって言われるとは思わなかった」
+
+@ch 照れ
+
+【？？？】「三十過ぎても、えらいものはえらいよ」
+
+【僕】「……じゃあ、えらいついでに、ごほうびとかないの」
+
+【？？？】「あるよ。いま、ほめたでしょ」
+
+【僕】「……安いな、ごほうび」
+
+彼女は、声をあげて笑った。
+つられて、僕も少しだけ笑った。
+
+@goto c4_join
+*c4_b （「まあ、順調だよ」を選んだ場合）
+@ch 困り笑い
+
+【？？？】「……ふうん」
+
+彼女はそれ以上、何も聞かなかった。
+見透かされている気がして、僕は甘酒の残りを飲み干した。
+
+【？？？】「順調な人はね、大晦日に乗り過ごして山の上まで来ないと思う」
+
+【僕】「……正論で殴るのはやめてくれ」
+
+【？？？】「ふふ。ごめん」
+
+ちっとも悪いと思っていない顔だった。
+*c4_join （合流）
+
+@ch 寂しげな微笑み
+
+【？？？】「昔ね、絵が好きな子がいたの」
+
+【僕】「……誰の話？」
+
+【？？？】「さあ、誰だろうね」
+
+自分のことなのか、それとも別の誰かのことなのか。
+彼女は、はぐらかすように町を見下ろした。
+
+@ch 明るい笑顔
+
+【？？？】「ねえ、知ってる？　この山を越えた先の国道沿いにね、ジャスコっていうのがあるんだって」
+
+彼女は、町の向こうに黒く連なる山の稜線を指さした。
+
+【？？？】「できたとき、町じゅうの人が行ったんだよ。わたしは、身体のこともあって、行かせてもらえなかったけど」
+
+【僕】「お嬢さんは、ジャスコなんか行かないか」
+
+【？？？】「お嬢さんだって、ジャスコには行きたいの」
+
+【？？？】「いつか、行ってみたいな。エスカレーターに乗って、ソフトクリーム食べるの」
+
+【僕】「ジャスコって……懐かしいな。今はもう、名前変わってるだろ」
+
+@ch 驚き
+
+【？？？】「……そうなの？」
+
+きょとんとした顔だった。
+冗談を言っているようには、見えなかった。
+
+【？？？】「そっか。……変わっちゃうんだね、いろいろ」
+
+【僕】「まあ、ずいぶん前の話だし」
+
+【？？？】「ずいぶん前、かあ」
+
+彼女は、自分の指先を見つめて、小さく笑った。
+その笑い方が、なぜか、少しだけ胸に引っかかった。
+
+@amb - fade=3000
+それきり、彼女は黙って、山の向こうを見ていた。
+風の音もしない。町は、しんと静まりかえっている。
+
+# 第3章「オレンジの絵馬」
+
+@bg 見晴らし台・夜
+@bgm -
+@ch -
+@se 除夜の鐘
+
+ごおん、と。
+おなかの底に響くような音が、背中のほうから降ってきた。
+
+【僕】「……鐘か」
+
+本堂で聞いた気がしたのと、同じ響きだった。
+
+@ch 微笑み
+
+【？？？】「始まったね」
+
+彼女が、本堂のほうを振り返る。
+
+@se 除夜の鐘
+
+ごおん。
+間をおいて、もう一度。
+
+@bgm 除夜
+
+鐘の余韻が消えるのを待ってから、彼女はこちらに向き直った。
+
+【？？？】「さて。お願いの、三つ目。これで最後」
+
+【僕】「今度は何」
+
+【？？？】「絵馬。オレンジの紐の、絵馬」
+
+【？？？】「……わたしのじゃなくて、大事な人のなの」
+
+大事な人。
+その言葉に、なぜか胸がちくりとした。
+
+【僕】「……待ち合わせの相手？」
+
+@ch いたずらっぽい笑み
+
+【？？？】「あれ。また気になってる？」
+
+【僕】「なってない。話の流れで聞いただけだ」
+
+【？？？】「さっき、彼氏はいないって言ったでしょ」
+
+【僕】「だから、気になってないって」
+
+【？？？】「ふふ。さあ、どうだろうね」
+
+【僕】「……それ、便利な言葉だな」
+
+【？？？】「でしょ。きみも、さっき使ってたじゃない」
+
+さっき真似した口ぐせを、そのまま返された。
+どうやら、この人には敵わないらしい。
+
+【僕】「……わかった。探してくる」
+
+@ch 寂しげな微笑み
+
+【？？？】「ねえ」
+
+【僕】「ん？」
+
+【？？？】「……ちゃんと、戻ってきてね」
+
+【僕】「戻ってくるよ。名前、聞いてないし」
+
+@ch 微笑み
+
+【？？？】「ふふ。そうだった」
+
+なんでもない会話だった。
+なのに、背中を向けるのが、少しだけ惜しかった。
+
+@ch -
+@bg 寺の境内・夜
+@amb 雪の降る静かな環境音 fade=2000
+@se 除夜の鐘
+
+境内に戻ると、鐘楼の鐘が、ゆっくりと揺れていた。
+けれど、撞木を引いている人の姿は、どこにも見えない。
+
+ごおん。
+
+誰もいないのに、鐘だけが鳴っている。
+撞木の綱が、見えない誰かに引かれるように、ひとりでに揺れていた。
+
+鐘楼の下まで行って、揺れの残る綱に、そっと触れてみた。
+
+温かかった。
+たった今まで、誰かが握っていたみたいに。
+
+【僕】「……っ」
+
+思わず、手を離す。
+綱は、何事もなかったように、またゆっくりと引かれていった。
+
+@se 除夜の鐘
+
+ごおん。
+
+いくつ鳴ったのか、数えてみようとした。
+ひとつ、ふたつ。
+……気がつくと、いくつまで数えたのか、わからなくなっている。
+
+何度やっても、同じだった。
+数が、指のあいだから雪みたいにこぼれていく。
+
+@bg 絵馬掛け・夜
+
+本堂の脇の絵馬掛けには、何年分もの絵馬が、重なるように掛かっていた。
+合格祈願。家内安全。良縁成就。
+雪をかぶった願いごとが、風に揺れて、かたかたと鳴る。
+
+『お母さんの病気がよくなりますように』
+『来年こそ、温泉が戻りますように』
+『みんなが、ずっとこの町にいますように』
+
+どの願いごとにも、日付が書いていなかった。
+
+【僕】「この中から探せって……」
+
+目についたのは、三つ。
+
+@if !cleared goto c7_pre
+
+オレンジの紐。
+言われた色だけを探していたら、また何かを見落とす。
+
+……いや。奥に、もうひとつ、雪に埋もれかけた絵馬掛けがある。
+黄緑の紐と、紫の紐が見えた。
+
+@if !pk_c7_orange goto c7_m_c7_orange
+オレンジの紐の絵馬を、前にも裏返した。……その手の重さだけが、残っている。
+*c7_m_c7_orange
+@if !pk_c7_red goto c7_m_c7_red
+ゆうき・みほ。相合傘の落書きの、あの傘の傾きまで覚えている。
+*c7_m_c7_red
+@if !pk_c7_blue goto c7_m_c7_blue
+クレヨンの「サンタさん」。指先に、粉の感触だけが先に戻ってきた。
+*c7_m_c7_blue
+
+*c7_pre
+? オレンジの紐の絵馬 => c7_orange
+? 赤い紐の絵馬 => c7_red
+? 水色の紐の絵馬 => c7_blue
+?[cleared] 奥の絵馬掛けの、黄緑の紐の絵馬 => c7_rack
+?[cleared && !dz7] 奥の絵馬掛けの、紫の紐の絵馬 => c7_decoy
+*c7_red （赤い紐の絵馬を選んだ場合）
+赤い紐の絵馬を裏返す。
+
+『ずっと一緒にいられますように　ゆうき・みほ』
+
+相合傘の落書きつきだった。
+居酒屋で「恋人とテレビを見る」と帰っていった同級生の顔が浮かぶ。
+
+【僕】「……どこにでもいるな、こういうの」
+
+ずっと一緒に、か。
+この町が止まったままなら、この二人は、ずっと一緒にいられているのだろうか。
+
+【僕】「……オレンジ、って言ってたよな」
+
+赤とオレンジ。近い色だ。
+……あの子の言う色は、どれくらい、僕の見ている色と同じなんだろう。
+
+そっと元の場所に掛け直して、両手を合わせておいた。
+妬みと祝福の、ちょうど半分ずつくらいの気持ちで。
+
+@goto c7_orange
+*c7_blue （水色の紐の絵馬を選んだ場合）
+水色の紐の絵馬を裏返す。
+
+『らいねんも　サンタさんが　きますように』
+
+クレヨンの、大きな字だった。
+絵馬にクリスマスの願いごとを書くあたり、子どもは宗教に寛容でいい。
+
+指でなぞると、クレヨンの粉が、ほんの少し指先についた。
+まるで、ついさっき書かれたばかりみたいに。
+
+【僕】「……来年、か」
+
+この町に、来年は来るのだろうか。
+
+【僕】「……オレンジ、って言ってたよな」
+@goto c7_orange
+*c7_orange （合流）
+
+オレンジの紐の絵馬を手に取った。
+裏返すと、知らない誰かの字で、知らない誰かの願いが書いてあった。
+
+@goto c7_snow
+*c7_decoy （2周目以降：紫の紐の絵馬を選んだ場合）
+@set dz7=1
+奥の絵馬掛けの、紫の紐の絵馬を裏返す。
+どこかの家族の、家内安全だった。
+
+そっと元に戻して、もう一度、見回す。
+@goto c7_pre
+*c7_rack （2周目以降：黄緑の紐の絵馬を選んだ場合）
+@set rack=1
+奥の、こぢんまりとした絵馬掛けまで、雪をかき分けて回りこむ。
+
+掛かっている絵馬は、ほんの数枚。
+そのひとつに、黄緑の紐が結ばれていた。
+
+裏返す。
+
+『絵で生きていけますように』
+
+下手くそで、けれど力いっぱいの字。
+……僕の字だった。
+
+その横に、小さな、やわらかい字が書き足されていた。
+
+『きみの色が、好き』
+
+@fx white
+@fx memory
+
+――晴れた日の午後だった。
+見晴らし台のベンチに座って、眼下の町を描いていた。
+
+ふいに、手元に影が差した。
+振り向くより先に、いつもはベンチの端にいるその人が、後ろから描きかけのページをのぞきこんでいた。
+
+@cg 高校時代、彼女が絵をのぞきこむ
+肩ごしに、長い黒髪がさらりと流れ落ちてくる。
+耳のすぐ横で、その人の息づかいが聞こえた。
+色鉛筆を持つ手が、止まった。
+
+『この絵、寒い景色なのに、なんだかあったかいね』
+
+『……青と黄色しか、使ってないけど』
+
+『うん。だからかな。好きだなあ、わたし』
+
+生まれて初めて、自分の色をほめられた。
+その一言で、僕は、絵を描く人になろうと決めたんだ。
+
+あのとき、その人は、どんな顔で笑っていたのだろう。
+思い出そうとすると、そこだけ、光がにじんだみたいに見えなくなる。
+
+@cg -
+@fx clear
+*c7_snow （合流）
+
+ふと、顔を上げる。
+@snow freeze
+降っていた雪が、空中で、止まって見えた。
+
+まばたきをすると、雪はまた、何事もなかったように降り始めていた。
+
+【僕】「……疲れてんのかな」
+
+疲れているなら、そのほうがいい。
+疲れているせいなら、全部、説明がつく。年末進行は人を狂わせる。きっとそうだ。
+
+@bg 見晴らし台・夜
+
+@if rack goto c7_rack_give
+【僕】「オレンジの紐の、これだろ」
+
+@ch 微笑み
+
+彼女は絵馬を受け取って、しばらく黙って見つめていた。
+
+@ch 困り笑い
+
+【？？？】「……わたしが探してたのとは、ちょっと違うかも」
+
+【僕】「え、違った？　じゃあ、もう一回――」
+
+【？？？】「ううん、いいの。これで」
+
+修正指示を覚悟した身としては、拍子抜けだった。
+東京のクライアントにも、ぜひ見習ってほしい。
+
+彼女は笑って、絵馬を膝の上に置いた。
+@if cleared goto ch3_join
+それから、ぽつりと言った。
+
+@ch 寂しげな微笑み
+
+【？？？】「昔からね、わたしの塗る色、みんな『変だ』って言うんだ」
+
+【？？？】「小学校の写生大会でね、このお寺の屋根を描いたの」
+
+【？？？】「そしたら、なんで屋根が緑なのって、みんなに笑われて」
+
+【？？？】「わたしには、ちゃんと同じ色に見えてたのにね。……なんでだろうね」
+
+冗談めかした声だった。
+けれど、その目は少しも笑っていなかった。
+
+いつもなら、からかい返されるところだ。
+でも今は、何を言っても、からかいにはならない気がした。
+
+……緑のマフラー。ピンクのスケッチブック。オレンジの絵馬。
+今夜の頼みごとが、頭の中でばらばらに転がった。
+
+@goto ch3_join
+*c7_rack_give （2周目以降：黄緑の紐の絵馬を持ってきた場合・渡す場面の差し替え）
+【僕】「……これ、だろ」
+
+@ch 照れ
+
+彼女は絵馬を受け取ると、両手で包むように持った。
+
+【？？？】「……うん。これ」
+
+【？？？】「あそこまで探しに行ったの、きみが初めてだよ」
+
+【僕】「初めてって……ほかに誰か、頼まれたやつがいるのか」
+
+【？？？】「さあ。……どうだろうね」
+@frag 3 原点
+
+@ch 寂しげな微笑み
+
+【？？？】「……昔ね、写生大会で、このお寺の屋根を緑で塗って、みんなに『変なの』って笑われたの」
+
+【？？？】「わたしには、同じ色に見えてたのにね」
+
+赤茶けた瓦の、あの本堂の屋根を、緑で。
+冗談めかした声なのに、その目は少しも笑っていなかった。
+*ch3_join （合流）
+
+@se 除夜の鐘
+
+ごおん。
+
+鐘の余韻の中で、彼女は絵馬を胸に抱いた。
+
+@ch 微笑み
+
+【？？？】「これで、探しものは三つとも。ちゃんと全部、もってきてくれた」
+
+【僕】「じゃあ、名前」
+
+@ch いたずらっぽい笑み
+
+【？？？】「……鐘が鳴り終わったらね」
+
+【僕】「話が違う」
+
+【？？？】「ちょっとだけ、延長」
+
+【僕】「納期の延長は、事前に相談するのが社会人のマナーだぞ」
+
+【？？？】「わたし、社会人じゃないもん」
+
+【僕】「……ずるいな」
+
+【？？？】「ずるいよ。知らなかった？」
+
+怒る気にもなれなかった。
+もう少しだけこの時間が延びるなら、それも悪くないと思っている自分がいる。
+
+【？？？】「ねえ。さっき、お参りしたでしょ。何をお願いしたの」
+
+【僕】「……何も」
+
+【？？？】「何も？」
+
+【僕】「思いつかなかった。昔は、いろいろあった気がするんだけど」
+
+【？？？】「そっか」
+
+【僕】「そっちは？」
+
+@ch いたずらっぽい笑み
+
+【？？？】「わたしはね。……ないしょ」
+
+【僕】「名前も、願いごとも、ないしょばっかりだな」
+
+【？？？】「秘密の多い女って、魅力的でしょ」
+
+【僕】「自分で言うな」
+
+@ch 微笑み
+
+【？？？】「ねえ、きみ。帰らなくて、いいの？」
+
+【僕】「……帰るって、どこに」
+
+電車の中で、ひとりぼやいたのと同じ言葉だった。
+東京の、寝に帰るだけの部屋か。
+それとも、さっき「帰ってこいよ」と笑われた、地元か。
+
+? 「……どこに帰ればいいのか、わからない」 => c8_a ; aff+=3
+? 「帰るよ。仕事あるし」 => c8_b
+*c8_a （「……どこに帰ればいいのか、わからない」を選んだ場合）
+言ってしまってから、それが本音だと気づいた。
+酔った勢いの弱音じゃない。たぶん、何年も前から腹の底にあった言葉だ。
+
+東京に戻って、また誰かの「正解の色」に合わせる毎日を続けるのか。
+それとも、全部やめて、ここに帰ってくるのか。
+どっちを選んでも、何かを諦めることになる気がした。
+
+@ch 寂しげな微笑み
+
+【？？？】「……そっか」
+
+彼女は、それ以上何も言わなかった。
+からかいもしなかった。
+ただ僕の隣で、同じ町を見下ろしていた。
+
+慰めの言葉も、正論もなかった。
+それが、今の僕には、どんな言葉よりありがたかった。
+
+@goto c8_join
+*c8_b （「帰るよ。仕事あるし」を選んだ場合）
+@ch 寂しげな微笑み
+
+【？？？】「……そうだよね」
+
+彼女は、ほっとしたように笑った。
+その笑顔が、なぜか少しだけ、寂しそうに見えた。
+
+【？？？】「お仕事、がんばってね。……色、直されても、負けないでね」
+
+【僕】「……もう、だいぶ負けてるけどな」
+
+【？？？】「じゃあ、ここから取り返せばいいよ。きみの色で」
+
+簡単に言ってくれる。
+けれど、彼女に言われると、本当に簡単なことのような気がした。
+*c8_join （合流）
+
+はあ、と息を吐く。
+白い息が、夜の中にほどけていく。
+
+隣の彼女を見て、ふと、気づいた。
+彼女の口元からは、白い息が出ていない。
+
+それに――
+何時間も外にいるはずなのに、
+彼女の黒い髪にも、肩にも、雪がひとひらも積もっていない。
+
+【僕】「……」
+
+見間違いだろうか。
+聞こうとして、言葉が出なかった。
+
+@ch 驚き
+
+【？？？】「……なに。じっと見て」
+
+【僕】「いや。……寒くないのかな、と思って」
+
+@ch いたずらっぽい笑み
+
+【？？？】「見とれてたんじゃなくて？」
+
+【僕】「……それは、ない」
+
+@ch 微笑み
+
+【？？？】「ふふ。寒いよ。ずっと、寒かった」
+
+【？？？】「でも、きみが来てから、ちょっとまし」
+
+【僕】「……甘酒、飲んでないのに？」
+
+【？？？】「甘酒のおかげじゃないもん」
+
+それ以上、聞けなかった。
+聞いてしまったら、この人がどこかへ行ってしまう気がした。
+
+代わりに、僕も彼女と同じように、町を見下ろした。
+ぽつぽつと灯る明かりは、さっきから、ひとつも増えても減ってもいない。
+
+@se 除夜の鐘
+
+ごおん。
+
+鐘の音の間が、少しずつ、短くなっている気がした。
+
+# 終章「百七つ目」
+
+@bg 見晴らし台・夜
+@ch -
+@se 除夜の鐘
+
+ごおん。
+ごおん。
+
+鐘の音の間が、さっきよりずっと短い。
+もうすぐ、年が明ける。
+
+【僕】「……そろそろ、か」
+
+@ch 微笑み
+
+【？？？】「ねえ。今日、楽しかった？」
+
+【僕】「……楽しかった、のかな。寒かったし、変なことばっかりだったし」
+
+【？？？】「うん」
+
+【僕】「頼まれごとはわけわかんないし、名前は教えてくれないし」
+
+【？？？】「うん」
+
+【僕】「からかわれっぱなしだし」
+
+@ch いたずらっぽい笑み
+
+【？？？】「それは、きみがからかいがいがあるから」
+
+【僕】「……反省の色がない」
+
+【？？？】「色にはうるさいけど、反省の色はよくわかんないなあ」
+
+@ch 微笑み
+
+@if gray goto fin_talk_g
+【僕】「……でも、絵を描いたのは、ひさしぶりだった」
+
+【僕】「誰にも直されない線を引いたのも。誰かに、描いてって言われたのも」
+
+@goto fin_talk_j
+*fin_talk_g （2周目以降：灰色のスケッチブックを持ってきた場合）
+【僕】「……でも、昔の自分の絵を見たのは、ひさしぶりだった」
+
+【僕】「下手くそなのに、楽しそうに描いてたな、あいつ」
+*fin_talk_j （合流）
+
+@ch 照れ
+
+【？？？】「……そっか」
+
+彼女は、膝の上で指を組み直した。
+うれしいのを隠すみたいに、ちょっとだけ口をとがらせて。
+
+【？？？】「わたしは、楽しかったよ。すっごく」
+
+【？？？】「今までの大晦日で、いちばん」
+
+@se 除夜の鐘
+
+ごおん。
+鐘が鳴る。
+その音が、さっきより少しだけ、近く聞こえた。
+@if aff>=5 && frags>=3 goto fin_true
+@if aff>=5 goto fin_bad
+*fin_good （好感度が低〜中の場合 → GOOD）
+
+@ch 微笑み
+
+【？？？】「そろそろ、帰らなきゃでしょ」
+
+鐘が鳴り終わるより先に、彼女はそう言った。
+
+【？？？】「約束だったね。電車の時間」
+
+【？？？】「……今だよ。駅まで急げば、間に合う」
+
+【僕】「今って。さっきまで、しばらく来ないって」
+
+【？？？】「来るよ。きみは、帰れる人だから」
+
+【僕】「……そっちは。待ち合わせの相手、来なかったけど」
+
+@ch 寂しげな微笑み
+
+【？？？】「いいの。今年も、すっぽかされちゃった」
+
+【？？？】「……でも、今年は、ひとりじゃなかったから」
+@if gray goto good_nosk
+
+彼女は、膝の上のスケッチブックを、そっとなでた。
+僕が最初のページに描いた、雑な横顔。
+
+【？？？】「これ、もらっていい？」
+
+【僕】「もともと、そっちのだろ」
+
+@ch 微笑み
+
+【？？？】「そうだった」
+
+*good_nosk （合流）
+
+【僕】「そろそろ帰るよ。年明けすぐ、締め切りがあるんだ」
+
+言いながら、頭の中ではもう、明日の段取りを組み始めていた。
+修正版のデータ。先方への連絡。年明けの納期。
+いつもの毎日が、すぐそこで待っている。
+
+@ch 寂しげな微笑み
+
+【？？？】「……うん。いってらっしゃい」
+
+立ち上がって、数歩進んだところで、背中に声がかかった。
+
+【？？？】「あかり」
+
+【僕】「え？」
+
+@ch 微笑み
+
+【あかり】「わたしの名前。約束だから」
+
+【僕】「……あかり。どんな字？」
+
+@ch いたずらっぽい笑み
+
+【あかり】「さあ、どうだろうね」
+
+【僕】「最後まで、それか」
+
+@ch 寂しげな微笑み
+
+【あかり】「……忘れても、いいからね」
+@goto end_good
+*fin_bad （好感度が高く、かけらが3つ未満の場合 → BAD）
+
+立ち上がろうとした、そのとき。
+コートの袖を、つかまれた。
+
+@ch 寂しげな微笑み
+
+【？？？】「……行かないで」
+
+小さな声だった。
+振り返ると、彼女はうつむいたまま、僕の袖を握っていた。
+
+その手は、冷たくなかった。
+――冷たくも、温かくもなかった。
+
+@fx dim
+@bgm -
+@amb 雪の降る静かな環境音
+
+……足跡のない雪。
+口をつけない甘酒。
+
+白くならない息。
+積もらない雪。
+
+何時間たっても、同じ場所に、同じ姿勢で。
+
+ばらばらだったものが、ひとつにつながっていく。
+
+@fx clear
+【僕】「……君、ここから、動けないのか」
+
+彼女は答えなかった。
+答えないことが、答えだった。
+
+【僕】「……もう、生きて、ないのか」
+
+@ch 涙をためた笑顔
+
+【？？？】「……知られたく、なかったな」
+
+【？？？】「違うって知られたら、きみの見る目が、変わっちゃう気がして」
+
+【？？？】「それに……知ったら、きみ、優しいから。ここに残っちゃうでしょ」
+
+彼女は、袖を握る手に、少しだけ力をこめた。
+
+【灯】「白露灯。……わたしの名前。約束、やっと守れた」
+
+@se 除夜の鐘
+
+ごおん。
+百七つ目の鐘が、鳴った。
+? 「……ここに残るよ」 => end_bad
+? 「……ごめん。帰るよ」 => fin_bad_leave
+*fin_bad_leave
+@set named=1
+
+袖を握っていた指に、ぎゅっと力がこもる。
+それから、一本ずつ、ほどけていった。
+
+【灯】「……うん。それで、いいの」
+
+【灯】「きみは、帰る人だもん」
+
+【僕】「……ごめん」
+
+【灯】「謝らないで。……いってらっしゃい」
+@goto end_good
+*fin_true （好感度が高く、かけらが3つ揃っている場合 → TRUE／BAD）
+
+彼女が僕の袖に手を伸ばす、その前に。
+
+――その瞬間、あの日の声が、耳の奥でようやくほどけた。
+
+『あかり。……灯台の、灯』
+
+照れくさそうに、そう名乗ってくれたのだった。
+
+【僕】「――灯さん」
+
+彼女の手が、止まった。
+
+@ch 驚き
+
+【灯】「……どうして」
+
+【僕】「思い出したんだ。全部」
+
+@ch 困り笑い
+
+【灯】「……もう。わたしが先に言うはずだったのに」
+
+赤いマフラー。灰色のスケッチブック。黄緑の紐の絵馬。
+
+緑だと言ったマフラーは、赤だった。
+ピンクだと言ったスケッチブックは、灰色だった。
+オレンジだと言った絵馬の紐は、黄緑だった。
+
+赤と緑。ピンクと灰色。オレンジと黄緑。
+デザインの仕事をしていれば、一度は習う。
+人によっては見分けにくい、色の組み合わせだ。
+
+【僕】「灯さんは……色の見え方が、人と少しだけ違ってたんだ」
+
+@ch 驚き
+
+【灯】「……え？」
+
+【僕】「変なんかじゃない。そういう見え方をする人は、たくさんいる」
+
+【僕】「君の色は、間違ってなかった」
+
+@ch 涙をためた笑顔
+
+彼女の目から、ぽろりと涙がこぼれた。
+
+【灯】「……そっか。わたし、間違って、なかったんだ」
+
+【灯】「なあんだ。……なあんだ、そっか」
+
+彼女は、何度もそう言った。
+笑いながら、泣いていた。
+雪が、彼女の頬の上で溶けずに、すり抜けて落ちていった。
+
+【灯】「……ねえ。少しだけ、昔の話、してもいい？」
+
+【僕】「うん」
+
+@bgm 灯のテーマ（静かな編曲）
+@ch 寂しげな微笑み
+
+【灯】「わたしね、二十三のとき、絵の学校に行きたいって言ったの」
+
+【灯】「きみの絵を見てたら、わたしも、ちゃんと描きたくなって」
+
+【灯】「生まれて初めての、わがままだった」
+
+【灯】「身体も弱いし、家からはなかなか出してもらえなかった。ここに来るのだって、こっそり抜け出してたのに」
+
+【灯】「そしたら、お父さんが言ったの。『色もまともにわからないくせに』って」
+
+【灯】「……ひどいこと言うなあって、思った。下手だって、言われたんだと思ってた」
+
+【灯】「でも、そうじゃなかったんだね。お父さんたちは、知ってたんだ」
+
+彼女は、ぎゅっと膝の上の手を握った。
+
+【灯】「もともと、身体が弱かったから。……あの冬は、特にだめだった」
+
+【灯】「寝こんじゃって、そのまま、十二月になって」
+
+【灯】「……年越しまで、もたなかったんだ」
+
+【灯】「だから、この町は、ずっと年を越せないの。わたしが迎えられなかった、大晦日のまま」
+
+【僕】「…………」
+
+何か言わなきゃいけないのに、言葉が見つからなかった。
+代わりに、ずっと胸につかえていたことが、口からこぼれた。
+
+【僕】「……ごめん」
+
+@ch 驚き
+
+【灯】「え？」
+
+【僕】「次に来たとき、続きを描くって言った。……来なかった」
+
+【僕】「受験して、東京に出て。毎日が忙しくて、楽しくて、そのうち苦しくなって」
+
+【僕】「ここのことも、君のことも……忘れてた」
+
+@ch 寂しげな微笑み
+
+【灯】「知ってるよ」
+
+【灯】「毎年ね、大晦日の夜になると、ここで待ってたの。今年は来るかな、って」
+
+【灯】「来なかったけど。……でも、それでよかったんだよ」
+
+【僕】「よくないだろ」
+
+@ch 微笑み
+
+【灯】「いいの。だって、きみは描くために行ったんだもん」
+
+【灯】「さっきのお参りの話。わたしが何をお願いしてたか、教えてあげる」
+
+【灯】「毎年、ここで。『あの子が、また描いてますように』」
+
+【灯】「……ほら。ちゃんと、まだ持ってる」
+
+彼女は、僕のリュックを指さした。
+高校のころから使っている色鉛筆の缶が、そこに入っていた。
+
+【灯】「きみの絵、もう一回見られたもん。それで、十分」
+
+【僕】「十分じゃない」
+
+自分でも驚くくらい、強い声が出た。
+
+【僕】「全然、足りない。君が見てるのは、高校のころの僕の絵だけだ」
+
+【灯】「……うん」
+
+【僕】「だから、言わせてほしい」
+
+あの冬、言えなかったこと。
+今の僕だから、言えること。
+
+【僕】「君に見えている世界が、僕の描く景色なら。僕は、ずっと描き続けるよ」
+
+@ch 涙をためた笑顔
+
+【灯】「……それ、ずるい。プロポーズみたい」
+
+【僕】「……そう聞こえたなら、それでいい」
+
+酔いは、とっくに醒めていた。
+醒めた頭で言ったのだから、もう言い訳はきかない。
+
+@se 除夜の鐘
+
+ごおん。
+百七つ目の鐘が、鳴った。
+? 「灯。……一緒に、この町を出よう」 => end_true
+? 「……ここに残るよ」 => end_bad ; tbad=1
+
+*end_good
+# GOOD END「目覚めの車内」
+
+@ch -
+@bg 参道・夜
+@bgm 灯のテーマ（静かな編曲）
+
+石段を下りる。
+途中で一度だけ、振り返った。
+
+見晴らし台の上で、彼女が手を振っていた。
+最初に会ったときと同じ場所で。同じ姿勢で。
+
+@bg 白鐘駅のホーム・夜
+
+ホームには、来ないはずの電車が止まっていた。
+ドアが開いている。誰も乗っていない。
+
+【僕】「……ほんとに来た」
+
+座席に腰を下ろすと、ドアが閉まった。
+
+@amb 走行音
+
+列車が動き出す。
+窓の外で、白鐘の明かりが遠ざかっていく。
+町の外れを過ぎたあたりで――
+
+@se 遠くの鐘の音
+
+ごおん、と。
+ずっと遠くで、鐘が鳴った気がした。
+百八つ目、だろうか。
+
+窓に額を寄せて、遠ざかる町を見る。
+山の中腹の、見晴らし台のあたり。
+あれほどぽつぽつと灯っていた町の明かりが、ひとつも見えなかった。
+
+最初から、何もなかったみたいに。
+真っ暗な山の形だけが、雪の向こうに沈んでいく。
+
+【僕】「……あかり」
+
+教わったばかりの名前を、口の中で転がしてみる。
+@if named goto good_nm
+どんな字を書くのかも、聞きそびれた。
+*good_nm
+
+強い眠気が、まぶたの上に降りてくる。
+
+@fx whiteout
+@bgm -
+@bg 電車の車内・夜（現実）
+
+@fx clear
+聞き慣れた駅名のアナウンスで、目が覚めた。
+向かいの席で、青年が居眠りをしている。
+通路を挟んだところで、カップルが寄り添って、小声で笑い合っている。
+
+『大雪の影響により、列車が大幅に遅れましたことを、お詫び申し上げます』
+……ずいぶん長いあいだ、止まっていたらしい。
+
+スマホの時計は、一月一日、0時12分。
+21時40分のまま止まっていたはずの数字が、何事もなかったように進んでいた。
+
+【僕】「……夢、か」
+
+@amb -
+@bg 実家の居間・夜
+
+【母】「おかえり。遅かったねえ」
+
+【僕】「……寝過ごしてさ。しろがねって駅で降りちゃって」
+
+【母】「しろがね？」
+
+母は、みかんをむく手を止めた。
+
+【母】「白鐘なんて、合併でなくなった町でしょ。駅なんか、とっくにないよ」
+
+【僕】「……え？」
+
+【母】「温泉が出なくなって、人がいなくなって。線路も、もう外されたんじゃなかったかね」
+
+【母】「あんた、飲みすぎたんでしょ。お茶いれるから、座んなさい」
+
+【僕】「……飲みすぎた、のかな」
+
+【母】「顔、真っ赤だよ。ほら、こたつ入って。紅白、もう終わっちゃったけど」
+
+こたつに足を入れると、じんわりと熱が戻ってくる。
+テレビの中では、知らない芸人が、知らない新年を祝っていた。
+ちゃんと、時間が進んでいる。それだけのことに、なぜか少しだけ、がっかりしていた。
+
+@bg 実家の自分の部屋・夜
+
+ひさしぶりの、自分の部屋。
+本棚の漫画は、途中で買うのをやめた巻で止まっている。
+引き出しを開けると、充電の切れた二つ折りのケータイ。
+
+布団に横になって、天井を見上げる。
+
+理由もなく、涙がこぼれた。
+
+【僕】「……なんだよ、これ」
+@if !f1 goto good_r2
+
+押し入れを開けて、首をかしげる。
+高校のころに使っていた赤いマフラーが、どこにも見当たらない。
+……なくしたんだっけ。いつだ？
+
+椅子に掛けた、東京で買った紺のマフラーが目に入る。
+巻く気にもなれないまま、首のまわりだけが、妙に寒かった。
+
+『……あったかい』
+誰の声かは、わからない。でも、たしかに聞き覚えのある声が、耳の奥で聞こえた気がした。
+*good_r2
+@if !f2 goto good_r3
+
+本棚を見上げても、高校のころのスケッチブックが見当たらない。
+……いや、違う。あれは、誰かに預けたんだ。
+
+【僕】「……誰に？」
+*good_r3
+@if !f3 goto good_r4
+
+机の上に、高校の卒業文集が出しっぱなしになっていた。
+何気なくめくると、「将来の夢」の欄に、自分の字。
+
+『絵で生きていく』
+
+下手くそで、けれど力いっぱいの字だった。
+ずいぶん大きく出たもんだ、と笑おうとして、うまく笑えなかった。
+この夢を、誰かにほめてもらった気がする。字じゃなくて、絵だったかもしれない。
+*good_r4
+@if frags<3 goto good_join
+
+マフラー。スケッチブック。夢の欄。
+なくしたものばかりが、頭の中で、ひとつの場所を指している気がした。
+けれど、その場所の名前が、どうしても出てこない。
+
+【僕】「……誰かに、会いにいかなきゃいけない気がする」
+*good_join （合流）
+
+スマホが震えた。
+『年明け初日の朝イチで、修正版いただけますか』
+
+@fx black
+
+翌朝。
+東京へ戻る支度をしながら、僕はつぶやいた。
+
+【僕】「……また、頑張らないと」
+
+@if frags>=1 goto good_last1
+
+何のために頑張るのかは、もう、思い出せなかった。
+@goto good_last
+*good_last1
+
+何のためだったか、もう少しで思い出せそうな気がした。
+*good_last
+
+@fx black
+
+――しろがね、しろがね。
+
+@if named goto good_last_nm
+【あかり】「……また、来てくれるかな」
+@end GOOD|目覚めの車内
+*good_last_nm
+【灯】「……また、来てくれるかな」
+@end GOOD|目覚めの車内
+
+*end_bad
+# BAD END「百七つ目の雪」
+
+@bg 見晴らし台・夜
+@ch 涙をためた笑顔
+@if !tbad goto bad_n
+
+【灯】「……ばかだなあ」
+
+彼女は泣きながら、笑った。
+伸ばしかけて止めていた手が、ゆっくりと、僕の手に重なる。
+
+【灯】「描き続けるって、言ったのに」
+
+【僕】「……言った。嘘じゃない」
+
+【僕】「でも、君をここにひとりで置いていく自分を、この先ずっと描ける気がしない」
+
+【灯】「……ずるいなあ。そんなこと言われたら、止められないよ」
+
+【僕】「……ここには、君がいる」
+@goto bad_join
+*bad_n
+
+【灯】「……ばかだなあ」
+
+彼女は泣きながら、笑った。
+袖をつかんでいた手が、ゆっくりと、僕の手に重なる。
+
+【灯】「せっかく、帰れる人なのに」
+
+【灯】「……こういうときだけ、言うこと聞かないんだね。ずっと、わたしの言いなりだったのに」
+
+【僕】「帰ったって、また頑張るだけだ」
+
+【僕】「誰かの色に合わせて、誰かのために頑張って。……もう、疲れたんだ」
+
+【僕】「同級生はみんな、帰りたい場所があって、待ってる人がいて」
+
+【僕】「僕には、帰る場所はあっても、帰りたい場所がない」
+
+【僕】「……ここには、君がいる」
+*bad_join
+
+【灯】「……そっか」
+
+@ch 寂しげな微笑み
+
+@if tbad goto bad_line_t
+【灯】「じゃあ、もう、頑張らなくていいよ」
+@goto bad_line_j
+*bad_line_t
+【灯】「……じゃあ、ここで、描いて。ずっと」
+*bad_line_j
+
+@if mf goto bad_cg_mf
+@cg 雪の降る見晴らし台、ベンチに並ぶ二人
+@goto bad_cg_done
+*bad_cg_mf
+@cg 雪の降る見晴らし台、ベンチに並ぶ二人（赤いマフラー）
+*bad_cg_done
+
+ベンチに、ふたりで並んで座る。
+雪が降っている。
+町の明かりが、ぽつぽつと灯っている。
+
+百七つ目の鐘の余韻が、ゆっくりと消えていく。
+
+――百八つ目は、鳴らなかった。
+
+雪は、降り続けていた。
+ベンチの前の雪には、もう、誰の足跡もなかった。
+
+スマホの画面には、21時40分。
+もう、その数字を壊れているとは思わなかった。
+ここでは、それが正しい時間なのだ。これからも、ずっと。
+
+@fx black
+
+――しろがね、しろがね。
+
+【灯】「……ごめんね。次は、ちゃんと帰してあげるから」
+@end BAD|百七つ目の雪
+
+*end_true
+# TRUE END「百八つ目の鐘」
+
+@bg 見晴らし台・夜
+@ch 驚き
+
+【僕】「灯。……一緒に、この町を出よう」
+
+初めて、「さん」をつけずに呼んだ。
+
+@ch 涙をためた笑顔
+彼女は目を丸くして、それから、くしゃりと顔をゆがめた。
+
+【灯】「……できないよ、そんなの。わたし、ここから」
+
+【僕】「わかってる」
+
+【僕】「わかってて、言ってる。君を、ここにひとりで置いていきたくない」
+
+【灯】「…………」
+
+彼女は、長いあいだ黙っていた。
+それから、さっき伸ばしかけて止めた手で、僕のコートの袖を、そっとつかんだ。
+引き留めるためじゃない。一緒に行くための、つかみ方だった。
+
+@ch 涙をためた笑顔
+
+【灯】「……うん」
+
+@fx silence
+
+@wait 1500
+@se 百八つ目の鐘
+――ごおん。
+
+鳴った。
+年が明けたあとに撞かれる、最後のひとつ。
+この町で、ずっと鳴らなかった、百八つ目の鐘。
+
+@snow stop
+雪が、やんだ。
+
+@se - fade=2000
+しんと、音が消えた。
+鐘の余韻も、雪の降る気配も、もうどこにもない。
+町じゅうが息をひそめて、僕たちを見ているみたいだった。
+
+袖をつかんでいた彼女の手が、ためらうように、僕の手のひらへ降りてくる。
+指先が触れて、離れて、もう一度、触れた。
+
+【灯】「……いい？」
+
+【僕】「……うん」
+
+指を絡めると、彼女は小さく息をのんだ。
+白い息は、やっぱり出なかった。
+それでも、その手は、たしかにそこにあった。
+
+【灯】「……寒いでしょ、きみ」
+
+彼女は、首の赤いマフラーをほどいた。
+その端を、そっと僕の首にかける。
+
+@ch 照れ
+
+【灯】「……もうちょっと、こっち」
+
+言われるまま、肩を寄せる。
+あの冬は見上げていた横顔が、今は、息がかかるほど近くにあった。
+
+【灯】「……今だけは、からかわないでね」
+
+【僕】「……努力する」
+
+彼女はふっと笑って、僕の肩に額を寄せた。
+僕は、絡めた指に、少しだけ力をこめた。
+
+@fx black
+@ch -
+@bg 見晴らし台・夜明け前
+@cg 1本のマフラーを2人で巻いている
+@fx clear
+@bgm 灯のテーマ
+
+どれくらい、そうしていたのかはわからない。
+何を話したのかも、半分くらいしか覚えていない。
+ただ、ずっと、何かを話して、笑っていた気がする。
+
+東の空が、少しずつ白んでいく。
+
+【灯】「……ねえ。肩、冷たくない？」
+
+【僕】「冷たくないよ」
+
+【灯】「よかった。わたし、冷たいも温かいもないから。わかんなくて」
+
+【僕】「……そういうこと言うなよ」
+
+【灯】「ふふ。ごめん」
+
+彼女は、ちっとも悪いと思っていない声で笑って、
+僕の肩に、こつんと頭をのせた。
+重さは、ほとんどなかった。それでも、たしかに、そこにいた。
+
+【灯】「ね。続き、描いて」
+
+彼女が、膝の上の灰色のスケッチブックを開く。
+最後のページ。十年以上前の僕が描いた、彼女の横顔。
+その次の、真っ白なページ。
+
+【僕】「……今？」
+
+【灯】「今。約束でしょ。次に来たとき、続きを描くって」
+
+【僕】「……覚えてたのか」
+
+【灯】「忘れるわけないよ。十年以上、待ったんだから」
+
+リュックから、色鉛筆の缶を取り出す。
+白いページに、最初の線を置く。
+
+思っていたより、ずっと迷いがなかった。
+雪の町。白んでいく空。
+赤いマフラーを巻いて、こっちを見て笑っている、彼女。
+
+【灯】「……わたし、こんな顔してる？」
+
+【僕】「してる」
+
+【灯】「うそ。もっと、ぶすっとしてるよ」
+
+【僕】「してない。ずっと、こういう顔してる」
+
+【灯】「…………」
+
+彼女は、マフラーに顔の半分をうずめた。
+耳まで赤くなっているのが、この薄明かりでも、わかった。
+
+【僕】「あれ。照れてる？」
+
+【灯】「……照れてない。寒いだけ」
+
+【僕】「冷たいも温かいもないって、さっき言ってたのに？」
+
+【灯】「…………ほんとに、いじわるになった」
+
+【僕】「誰かさんのおかげでな」
+
+どっちが一枚上手かなんて、もう、どうでもよかった。
+
+最後に、赤の色鉛筆を手に取って、マフラーを塗る。
+彼女は、その手元をじっと見つめていた。
+
+【灯】「ねえ。このマフラー、きみには何色に見える？」
+
+【僕】「赤」
+
+【灯】「わたしにはね、……よくわかんない。緑にも見えるし、赤にも見える」
+
+【灯】「でも、あったかい色だってことは、ちゃんとわかるよ」
+
+【僕】「……それで合ってる」
+
+【僕】「赤って、あったかい色なんだ。だから、灯の目は合ってる」
+
+【灯】「……そっか」
+
+【灯】「じゃあ、わたしの目、けっこう優秀だね」
+
+【僕】「かなり優秀」
+
+ふたりで、声を出して笑った。
+笑い声が、明けていく空に、ちゃんと消えていった。
+
+彼女が、コートのポケットから、甘酒の缶を取り出した。
+ゆうべ渡した缶だ。プルタブには、一度も指がかかっていない。
+
+【灯】「これ、きみが飲んで」
+
+【僕】「……もう、冷めてるだろ」
+
+【灯】「ううん。……ずっと、あったかかったよ」
+
+缶を受け取る。
+冷めきっているはずなのに、手のひらに、ほんのりとぬくもりが残っていた。
+
+プルタブを開けて、ひと口飲む。
+少しだけ甘すぎて、ちゃんと、あたたかかった。
+
+@cg -
+@ch 赤いマフラー差分・微笑み
+
+【僕】「……そろそろ、下りようか」
+
+立ち上がって、手を差し出す。
+彼女は、その手を見つめたまま、動かなかった。
+
+@ch 寂しげな微笑み
+
+【灯】「……むりだよ。わたし、ここから出られないの」
+
+【灯】「何回も、試したんだ。見晴らし台の端まで来ると、足が、それ以上進まなくて」
+
+【僕】「今は、ひとりじゃないだろ」
+
+彼女の手を取って、そっと引く。
+彼女はためらいながら立ち上がって、見晴らし台の端で、足を止めた。
+
+【僕】「大丈夫。引っ張るから」
+
+握った手に、力をこめる。
+そして、一歩。
+僕に手を引かれて、彼女は見晴らし台の外へ、足を踏み出した。
+
+@ch 驚き
+
+新しい雪の上に、小さな足跡が、ひとつ。
+
+【灯】「……歩けた」
+
+【僕】「うん」
+
+@ch 涙をためた笑顔
+
+【灯】「歩けたよ、わたし。ねえ、見て。足跡、ついてる」
+
+【僕】「見てる。ちゃんと、ついてる」
+
+彼女は、子どもみたいに、何度も何度も振り返って、
+自分の足跡を確かめていた。
+
+@ch -
+@bg 商店街・夜明け前
+@bgm 灯のテーマ（ピアノ）
+
+ふたりで参道を下り、商店街を抜ける。
+彼女は、ずっと僕の手を握っていた。
+
+【灯】「あ、雑貨屋さん。わたし、スケッチブック、いつもあそこで買ってたの」
+
+【灯】「きみにあげたのも、あそこのだよ。ピンクだと思ってた。……あれ、灰色だったんだね」
+
+【僕】「灰色も、いい色だよ」
+
+【灯】「きみ、なんでもいい色って言うでしょ」
+
+【僕】「仕事柄な。ダメ出しは、クライアントの仕事だから」
+
+【灯】「じゃあ、わたしがクライアントだったら？」
+
+【僕】「……全部、言い値で通す」
+
+【灯】「ふふ。甘いなあ」
+
+食堂の前を通る。
+テレビは、いつの間にか消えていた。
+テーブルの上のどんぶりも、どこにもなかった。
+
+店の明かりが、ひとつ、またひとつと、静かに落ちていく。
+まるで町が、長い夜を終えて、眠りにつくみたいに。
+
+@bg 白露家の門・夜明け前
+
+通りの外れの、大きな門の前で、彼女が足を止めた。
+『忌中』の紙は、もう貼られていなかった。
+門柱の表札には、『白露』とあった。
+
+【灯】「……ここ、わたしの家」
+
+【僕】「寄っていく？」
+
+彼女は、しばらく門を見上げてから、首を振った。
+
+【灯】「ううん。……『ただいま』は、言わないでおく」
+
+【灯】「言ったら、たぶん、もう出られなくなっちゃうから」
+
+彼女は門に向かって、小さく頭を下げた。
+それから、僕の手を、少しだけ強く握り直した。
+
+@bg 白鐘駅のホーム・夜明け
+
+ホームに着くと、ちょうど、始発が入ってくるところだった。
+
+@se 列車の到着音
+
+ブレーキの音が、まだ眠っている山にこだまする。
+ドアが、開いた。
+
+@ch 微笑み
+
+【灯】「……電車の時間。約束、守れたね」
+
+【僕】「……ああ」
+
+彼女は、自分の首から赤いマフラーをほどいた。
+@cg 始発のホーム、マフラーを巻き返す
+それを、背伸びして、僕の首に巻きつける。
+@set mf=0
+
+慣れた手つきで、ふたまわり。
+あの冬、僕が彼女にしたのと、同じ巻き方だった。
+
+【灯】「これ、きみの。返すね」
+
+【灯】「……ずっと借りてて、ごめんね」
+
+@cg -
+@ch 微笑み
+
+【僕】「いいよ。持っててよ」
+
+【灯】「だめ。きみが持ってて。寒いでしょ、東京」
+
+マフラーには、ほんの少しだけ、知らない匂いが残っていた。
+雪と、古い木と、甘酒の匂い。
+十数年分の、彼女の冬の匂いだった。
+
+【灯】「スケッチブックも。続き、まだ白いページ、たくさんあるでしょ」
+
+灰色のスケッチブックが、僕の手に戻ってきた。
+
+無理だとわかっていた。
+わかっていて、それでも、言わずにいられなかった。
+
+【僕】「……一緒に、乗ろう」
+
+願うような声になった。
+
+@ch 涙をためた笑顔
+
+【灯】「……ううん」
+
+彼女は首を振った。
+笑っていた。
+震えながら、涙をいっぱいにためて、それでも、笑っていた。
+
+【僕】「一駅だけでいい。……次の駅まで、一緒に」
+
+【灯】「だめだよ。わたし、この町の、子だから」
+
+【僕】「……灯」
+
+【灯】「そんな顔、しないで。せっかく、いい顔してるとこ描いてもらったのに」
+
+【灯】「あれ。泣いてる？」
+
+【僕】「……泣いてない。寒いだけだ」
+
+笑わせようとしているのが、わかった。
+わかったから、笑った。うまく笑えたかは、わからない。
+
+彼女の手が、僕の頬に触れた。
+冷たくも、温かくもない手。
+なのに、その手が離れていくのが、どうしようもなく、怖かった。
+
+【灯】「わたしの色は、もうきみが持ってるから」
+
+【灯】「……大丈夫だよ」
+
+【灯】「だから、描いて。わたしに見えなかった色も、見えてた色も、全部」
+
+【僕】「……約束する」
+
+【灯】「うん。今度は、破らないでね」
+
+【僕】「破らない」
+
+【灯】「……知ってる」
+
+つないでいた手が、そっと離れる。
+指先が、最後まで、名残惜しそうに触れていた。
+
+彼女が、僕の背中を、とん、と押した。
+
+@ch -
+@se ドアの閉まる音
+@bgm -
+@cg ドアのガラス越しの灯
+
+ドアが、閉まった。
+
+ガラス一枚。
+たったそれだけなのに、もう、手が届かない。
+
+そのとき。
+山の稜線から、初日の出が差した。
+
+@cg 初日の出の光の中で消えていく灯
+@bgm 百八つ目の鐘（エンディング）
+
+金色の光が、ホームを満たしていく。
+ガラスの向こうで、彼女の指先が、光に透けはじめた。
+
+ガラス越しに、彼女の口が動いた。
+声は聞こえない。
+けれど、わかった。
+
+『好きだなあ、わたし』
+
+あの冬、描きかけの絵をのぞきこんで、彼女が言った言葉。
+僕のすべてが始まった、あのひと言。
+
+それが、何に向けた言葉なのか。
+今度は、ちゃんとわかった。
+
+【僕】「……僕もだよ」
+
+@cg 初日の出の光の中で消えていく灯（別れの笑顔）
+声は、たぶん届かなかった。
+それでも彼女は、うれしそうに、うなずいた。
+
+その光の中で、彼女は笑ったまま、
+少しずつ、少しずつ、
+ほどけるように、消えていった。
+
+【僕】「――灯」
+
+@amb 走行音
+@cg -
+@bg 白鐘駅のホーム・朝（誰もいない）
+
+列車が、ゆっくりと動き出す。
+窓の外のホームには、もう、誰もいなかった。
+
+ドアにもたれかかる。
+冷たいガラスに額を押しつけたまま、膝から力が抜けて、ずるずると座りこんだ。
+声を殺そうとして、殺せなかった。
+
+【僕】「……灯。……あかり」
+
+子どもみたいに、しゃくりあげて泣いた。
+走行音が、その声を、全部のみこんでいった。
+
+@cg -
+@bg 車窓・朝
+
+窓の外を、雪景色が流れていく。
+朝日に染まった、青と黄色の世界。
+……きっと、彼女にも、全部見えた色だ。
+
+首元が、温かい。
+赤いマフラーに、顔をうずめる。
+泣いているのか、笑っているのか、自分でもわからなかった。
+
+膝の上に、灰色のスケッチブックがあった。
+最後のページには、赤いマフラーを巻いて笑う、彼女。
+その次の、白いページを開く。
+
+缶の中から、青と黄色の色鉛筆を取り出して――
+僕は、最初の線を引いた。
+@title TRUE END「百八つ目の鐘」
+
+# エピローグ
+
+@bgm - fade=3000
+@amb -
+@bg 白鐘の廃駅・春の昼
+
+春。
+実家の軽自動車を借りて、峠を越えた。
+
+高校のころ、自転車で何度も通った道だ。
+あのころは、片道一時間半かかった。車でも、四十分はかかる。
+
+まず、駅に寄った。
+草に埋もれたホームに、僕はひとりで立った。
+白鐘駅。線路は、とうに外されている。
+
+駅名標は、文字がすっかり剥げていた。
+それでも、どこに「白鐘」と書いてあったのか、僕にはわかった。
+
+@bg 駅前・春の昼
+
+車を停めたまま、歩いて町に入る。
+駅前から続く通りでは、小川が春の水の音を立てていた。
+木の橋も、ガス灯も、あの夜のまま、そこにある。
+
+けれど、宿という宿の戸は、どれも閉ざされていた。
+やわらかい日差しの中で、町は、ただ静かだった。
+
+@bg 商店街・春の昼
+
+商店街は、ほとんどの店がシャッターを下ろしていた。
+食堂も、雑貨屋も、もう看板しか残っていない。
+
+あの夜、明かりのついていた町と、同じ道だとは思えなかった。
+……思えなかったけれど、同じ道だった。
+
+@bg 白露家の門・春の昼
+
+通りの外れの、大きな門構えの家。
+表札には、あの夜と同じ字で『白露』とある。
+
+@se 呼び鈴（ゆっくり）
+
+呼び鈴を押すと、しばらくして、白髪まじりの女の人が出てきた。
+
+【灯の母】「……はい。どちらさまでしょう」
+
+【僕】「突然すみません。高校のころ、灯さんにお世話になった者です」
+
+【僕】「お寺の奥の見晴らし台で、絵を描いていて。灯さんが、よく隣で見てくれていました」
+
+母親の顔が、ゆっくりと変わった。
+
+【灯の母】「……もしかして、絵の男の子？」
+
+【灯の母】「峠をふたつも越えて、自転車で来る男の子がいるって。あの子、わたしにだけ、こっそり話してくれたんです」
+
+【灯の母】「家を抜け出してたのも、知ってました。……あんまり楽しそうだったから、止められなくて」
+
+【灯の母】「……どうぞ。上がってください。あの子も、きっと喜びます」
+
+@bg 白露家の仏間・春の昼
+
+通された仏間で、写真の中の彼女が、はにかむように笑っていた。
+黒い髪。少し困ったような、あの笑い方。
+
+奥から、父親が出てきた。
+母親が小声で事情を話すと、父親は黙って、僕の向かいに座った。
+
+【灯の父】「わざわざありがとうございます。……今日は、どうしてまた」
+
+どう話せばいいのか、ここに来るまでずっと考えていた。
+結局、そのまま話すことにした。
+
+大晦日の夜に、なくなったはずの駅で降りたこと。
+見晴らし台で、彼女に会ったこと。
+三つの頼みごとと、明け方のホームで別れたこと。
+
+話し終えると、仏間はしんとしていた。
+信じてもらえるとは、思っていなかった。
+
+【僕】「それと……これを、見ていただきたくて」
+
+リュックから、赤いマフラーを取り出す。
+
+母親が、息をのんだ。
+
+【灯の母】「それ……あの子の部屋に、ずっとあったマフラーです」
+
+【灯の母】「誰のものか、あの子は言わなかったけれど。大事そうに、たたんでしまってあって」
+
+【灯の母】「それが、このお正月に、急に見当たらなくなったんです。家じゅう、探したのに」
+
+母親は、マフラーにそっと触れて、それきり言葉が続かなかった。
+
+【僕】「……灯さんの見ていた色で、描いてみました」
+
+@cg 灯の見ていた色で描いた絵
+一枚の絵を差し出す。
+雪の町。見晴らし台。青と黄色の、朝の光。
+赤いマフラーを巻いて笑う、ひとりの女の人。
+
+父親は、長いあいだ黙って絵を見つめていた。
+
+【灯の父】「……あの子には、こう見えていたんですか」
+
+【灯の父】「あの子の目のことは、わたしたちだけが知っていました。……知っていて、言えなかった」
+
+【灯の父】「学校の検査で引っかかって、かかりつけの先生に診てもらったんです。結果は、あの子には伏せたまま」
+
+【灯の父】「人と違うと知れたら、この町で、あの子が何と言われるか。……隠すことしか、思いつかなかった」
+
+【灯の父】「絵の学校に行きたいと言われたとき、ひどい言い方をしたんです。それきり、謝れないままで」
+
+【僕】「灯さんには、伝えました。『君の色は、間違ってなかった』って」
+
+【僕】「……笑ってました。間違ってなかったんだ、って」
+
+父親は、うなずこうとして、うまくいかずに、
+眼鏡を外して、目元を押さえた。
+
+母親は、絵の中の娘に向かって、小さく「おかえり」と言った。
+
+@cg -
+
+それから、マフラーをたたみ直して、僕の前にそっと置いた。
+
+【灯の母】「これは……あの子が、あなたに返したんでしょう。持っていてあげてください」
+
+【僕】「……はい」
+
+受け取ったマフラーは、ほんのりと、あたたかかった。
+
+@bg 見晴らし台・春の昼
+@bgm 灯のテーマ
+
+帰りに、見晴らし台へ寄った。
+雪の消えたベンチに座って、スケッチブックを開く。
+
+どこで描くのかは、まだ決めていない。
+東京でも、この町でも、たぶん、どこでもいい。
+
+決めたのは、描くことだけだ。
+誰かの正解の色じゃない。僕と彼女が見た色で。
+
+【僕】「……また、来るよ」
+
+春の風が、ページを一枚、めくった。
+@end TRUE|百八つ目の鐘
+
+</script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const stage=$('#stage');
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='scale('+s+')';stage.classList.toggle('compact',s<.62)}
+addEventListener('resize',fit);fit();
+
+/* ---------- 保存（使えないときは黙って諦める） ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- 台本の読み込み ---------- */
+const P=[],labels={},chapters=[];
+const SLOTS={bg:[],ch:[],cg:[],bgm:[],amb:[],se:[]};
+function slot(k,n){if(n&&n!=='-'&&!SLOTS[k].includes(n))SLOTS[k].push(n)}
+for(const raw of $('#scenario').textContent.split('\n')){
+  const t=raw.trim();
+  if(!t){P.push({k:'br'});continue}
+  if(t.startsWith('# ')){chapters.push({name:t.slice(2),pc:P.length});P.push({k:'chap',a:t.slice(2)});continue}
+  if(t.startsWith('*')){labels[t.slice(1).split(/\s+/)[0]]=P.length;continue}
+  if(t.startsWith('?')){
+    const m=t.match(/^\?(?:\[(.+?)\])?\s*(.+?)\s*=>\s*(\S+)(?:\s*;\s*(.+))?$/);
+    const o={cond:m[1],text:m[2],to:m[3],act:m[4]};
+    const last=P[P.length-1];
+    if(last&&last.k==='choice')last.opts.push(o);else P.push({k:'choice',opts:[o]});
+    continue}
+  if(t.startsWith('@')){const i=t.indexOf(' ');const k=i<0?t.slice(1):t.slice(1,i);let a=i<0?'':t.slice(i+1).trim();let fade=0;const fm=a.match(/\s+fade=(\d+)$/);if(fm){fade=+fm[1];a=a.slice(0,fm.index).trim()}let loop=false;const lm=a.match(/\s+loop$/);if(lm){loop=true;a=a.slice(0,lm.index).trim()}let once=false;const om=a.match(/\s+once$/);if(om){once=true;a=a.slice(0,om.index).trim()}P.push({k,a,fade,loop,once});if(SLOTS[k])slot(k,a);continue}
+  if(t.startsWith('【')){const m=t.match(/^【(.+?)】(.*)$/);P.push({k:'say',name:m[1],a:m[2]});continue}
+  P.push({k:'text',a:t});
+}
+const missing=[];
+P.forEach(c=>{if(c.k==='goto'&&!(c.a in labels))missing.push(c.a);if(c.k==='if'){const m=c.a.match(/goto\s+(\S+)$/);if(!(m[1] in labels))missing.push(m[1])}if(c.k==='choice')c.opts.forEach(o=>{if(!(o.to in labels))missing.push(o.to)})});
+if(missing.length)console.warn('ラベルがありません',missing);
+const SCEN=(()=>{let h=5381;const t=$('#scenario').textContent;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)})();
+
+/* ---------- 変数と条件 ---------- */
+let V={};
+function resetVars(){V={aff:0,f1:0,f2:0,f3:0,red:0,gray:0,rack:0,cleared:0,mf:0,tbad:0};const pk=store.get('hyk_picks',{});for(const k in pk)V['pk_'+k]=1}
+function val(n){if(n==='frags')return (V.f1?1:0)+(V.f2?1:0)+(V.f3?1:0);return +(V[n]||0)}
+function test(expr){return expr.split('&&').every(term=>{
+  term=term.trim();
+  const m=term.match(/^(\w+)\s*(>=|<=|==|>|<)\s*(\d+)$/);
+  if(m){const a=val(m[1]),b=+m[3];return m[2]==='>='?a>=b:m[2]==='<='?a<=b:m[2]==='=='?a===b:m[2]==='>'?a>b:a<b}
+  if(term.startsWith('!'))return !val(term.slice(1));
+  return !!val(term)})}
+function act(expr){expr.split(',').forEach(s=>{const m=s.trim().match(/^(\w+)\s*(\+=|=)\s*(-?\d+)$/);if(!m)return;V[m[1]]=m[2]==='+='?val(m[1])+(+m[3]):+m[3]});drawDbg()}
+
+/* ---------- 素材 ---------- */
+const files={};let MAP={};
+const KT={bg:'image',ch:'image',cg:'image',bgm:'audio',amb:'audio',se:'audio'};
+const KL={bg:'背景',ch:'立ち絵（灯）',cg:'イベントCG',bgm:'BGM',amb:'環境音',se:'効果音'};
+function norm(s){return s.normalize('NFKC').replace(/\.[a-z0-9]+$/i,'').replace(/[\s_\-・()（）「」、,.]/g,'').toLowerCase()}
+function autoAssign(force){
+  for(const k in SLOTS)for(const n of SLOTS[k]){
+    const key=k+':'+n;if(!force&&MAP[key]&&files[MAP[key]])continue;
+    const nn=norm(n);let best=null;
+    for(const fn in files){if(files[fn].type!==KT[k])continue;const f=norm(fn);if(f.includes(nn)&&(!best||f.length<norm(best).length))best=fn}
+    if(best)MAP[key]=best;
+  }store.set('hyk_map',MAP)}
+const BUILTIN={
+ 'bg:見晴らし台・夜':'045',
+ 'bg:電車の車内・夜':'018',
+ 'bg:電車の車内・夜（現実）':'031',
+ 'bg:白鐘駅のホーム・夜':'041',
+ 'bg:駅前・夜':'003',
+ 'bg:宿の玄関・夜':'046',
+ 'bg:宿の大広間・夜':'024',
+ 'bg:参道・夜':'008',
+ 'bg:本堂・夜':'023',
+ 'bg:白鐘駅の待合室・夜':'027',
+ 'bg:商店街・夜':'012',
+ 'bg:雑貨屋・夜':'052',
+ 'bg:旧家の門・夜':'037',
+ 'bg:白露家の門・夜':'037',
+ 'bg:寺の境内・夜':'022',
+ 'bg:絵馬掛け・夜':'049',
+ 'bg:見晴らし台・夜明け前':'033',
+ 'bg:商店街・夜明け前':'047',
+ 'bg:白露家の門・夜明け前':'051',
+ 'bg:白鐘駅のホーム・夜明け':'016',
+ 'bg:白鐘駅のホーム・朝（誰もいない）':'011',
+ 'bg:車窓・朝':'010',
+ 'bg:実家の居間・夜':'044',
+ 'bg:実家の自分の部屋・夜':'021',
+ 'bg:白鐘の廃駅・春の昼':'028',
+ 'bg:駅前・春の昼':'002',
+ 'bg:商店街・春の昼':'036',
+ 'bg:白露家の門・春の昼':'057',
+ 'bg:白露家の仏間・春の昼':'053','bg:見晴らし台・春の昼':'019',
+ 'se:ドアの閉まる音':'snd/s07.mp3','se:列車の到着音':'snd/s08.mp3','se:大広間の笑い声':'snd/s13.mp3','se:除夜の鐘':'snd/s06.mp3','se:遠くの鐘の音':'snd/s11.mp3','se:百八つ目の鐘':'snd/s05.mp3','se:雪を踏む音':'snd/s04.mp3','se:自動販売機の作動音':'snd/s12.mp3','bgm:灯のテーマ':'snd/s03.mp3','bgm:百八つ目の鐘（エンディング）':'snd/s14.mp3','bgm:除夜':'snd/s01.mp3','amb:石油ストーブの燃える音':'snd/s15.mp3','amb:走行音':'snd/s02.mp3','amb:遠くから聞こえるテレビの音':'snd/s16.mp3','amb:雪の降る静かな環境音':'snd/s17.mp3','amb:大広間の笑い声':'snd/s18.wav','amb:当たりの電子音':'snd/s09.wav','se:呼び鈴（ゆっくり）':'snd/s10.mp3',
+ 'ch:微笑み':'056',
+ 'ch:明るい笑顔':'054',
+ 'ch:いたずらっぽい笑み':'034',
+ 'ch:困り笑い':'005',
+ 'ch:寂しげな微笑み':'026',
+ 'ch:驚き':'055',
+ 'ch:照れ':'029',
+ 'ch:涙をためた笑顔':'004',
+ 'ch:赤いマフラー差分・微笑み':'025',
+ 'ch:赤いマフラー差分・明るい笑顔':'038',
+ 'ch:赤いマフラー差分・いたずらっぽい笑み':'032',
+ 'ch:赤いマフラー差分・困り笑い':'006',
+ 'ch:赤いマフラー差分・寂しげな微笑み':'043',
+ 'ch:赤いマフラー差分・驚き':'058',
+ 'ch:赤いマフラー差分・照れ':'050',
+ 'ch:赤いマフラー差分・涙をためた笑顔':'042',
+ 'cg:序章・再会（後ろ姿）':'007',
+ 'cg:序章・振り向き':'014','cg:高校時代、ベンチでマフラーを巻く':'015','cg:高校時代、彼女が絵をのぞきこむ':'040','cg:雪の降る見晴らし台、ベンチに並ぶ二人':'001','cg:雪の降る見晴らし台、ベンチに並ぶ二人（赤いマフラー）':'020','cg:高校時代、見晴らし台のベンチでスケッチブックに描く主人公':'039','cg:1本のマフラーを2人で巻いている':'030','cg:始発のホーム、マフラーを巻き返す':'048','cg:ドアのガラス越しの灯':'017','cg:初日の出の光の中で消えていく灯':'035','cg:初日の出の光の中で消えていく灯（別れの笑顔）':'013','cg:灯の見ていた色で描いた絵':'009'};
+function direct(k,n){const fn=MAP[k+':'+n];if(fn&&files[fn])return files[fn].url;const b=BUILTIN[k+':'+n];return b?(b.includes('/')?b:'img/'+b+'.webp'):null}
+function resolve(k,n){
+  const u=direct(k,n);if(u)return{url:u};
+  if(k==='ch'){const f=direct('ch','微笑み');if(f)return{url:f,fb:n}}
+  if(k==='bg'){const base=n.split('・')[0],sp=/春/.test(n);for(const s of SLOTS.bg){if(s!==n&&s.split('・')[0]===base&&/春/.test(s)===sp){const f=direct('bg',s);if(f)return{url:f,fb:s}}}}
+  return null}
+function addFiles(list){
+  for(const f of list){const t=f.type.startsWith('image')?'image':f.type.startsWith('audio')?'audio':null;if(!t)continue;
+    if(files[f.name])URL.revokeObjectURL(files[f.name].url);files[f.name]={url:URL.createObjectURL(f),type:t}}
+  autoAssign(false);renderAssets();refresh();titleInfo()}
+$('#inDir').onchange=e=>addFiles(e.target.files);
+$('#inFiles').onchange=e=>addFiles(e.target.files);
+$('#reAuto').onclick=()=>{autoAssign(true);renderAssets();refresh()};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function countAssigned(type){let a=0,n=0;for(const k in SLOTS)if(KT[k]===type)for(const s of SLOTS[k]){n++;if(direct(k,s))a++}return[a,n]}
+function renderAssets(){
+  const [ia,inn]=countAssigned('image'),[aa,an]=countAssigned('audio');
+  $('#aStat').textContent='画像 '+ia+'/'+inn+'　音 '+aa+'/'+an+' 割り当て済み（読み込んだファイル '+Object.keys(files).length+'個）';
+  let h='';
+  for(const k in SLOTS){
+    const opts=Object.keys(files).filter(f=>files[f].type===KT[k]).sort();
+    h+='<div class="kind"><h3>'+KL[k]+'</h3><table><tbody>';
+    for(const n of SLOTS[k]){
+      const key=k+':'+n,cur=MAP[key]&&files[MAP[key]]?MAP[key]:'';
+      const du=direct(k,n),bi=BUILTIN[key];
+      const prev=du?(KT[k]==='image'?'<img class="thumb" src="'+du+'" alt="">':'<button class="btn" data-play="'+esc(du)+'">試聴</button>'):'<span style="color:var(--dim);font-size:13px">未設定</span>';
+      h+='<tr><td>'+esc(n)+'</td><td>'+prev+'</td><td><select data-key="'+esc(key)+'"><option value="">'+(bi?'（組み込み）':'（なし）')+'</option>'+opts.map(f=>'<option'+(f===cur?' selected':'')+' value="'+esc(f)+'">'+esc(f)+'</option>').join('')+'</select></td></tr>'}
+    h+='</tbody></table></div>'}
+  $('#aList').innerHTML=h}
+$('#aList').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;if(s.value)MAP[s.dataset.key]=s.value;else delete MAP[s.dataset.key];store.set('hyk_map',MAP);renderAssets();refresh()});
+let preview=null;
+$('#aList').addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;if(preview)preview.pause();preview=new Audio(b.dataset.play);preview.play().catch(()=>{});setTimeout(()=>preview&&preview.pause(),6000)});
+
+/* ---------- 画面 ---------- */
+const bgEl=$('#bg'),chEl=$('#ch'),cgEl=$('#cg'),fxEl=$('#fx'),cardEl=$('#card'),msg=$('#msg'),nameEl=$('#name'),more=$('#more'),winEl=$('#win');
+let S={bg:null,ch:null,cg:null,bgm:null,amb:null};
+function drawBg(){
+  const n=S.bg;bgEl.className='L';bgEl.style.backgroundImage='';bgEl.innerHTML='';
+  if(!n){bgEl.classList.add('ph');return}
+  const r=resolve('bg',n);
+  if(r){bgEl.style.backgroundImage='url("'+r.url+'")';if(r.fb)bgEl.innerHTML='<div class="tag" style="bottom:auto;top:52px">仮：'+esc(r.fb)+'</div>'}
+  else{bgEl.classList.add('ph');if(/春/.test(n))bgEl.classList.add('spring');else if(/夜明け|朝/.test(n))bgEl.classList.add('dawn');else if(/待合室|雑貨屋|居間|部屋|車内/.test(n))bgEl.classList.add('warm');bgEl.innerHTML='<div><small>背景</small>'+esc(n)+'</div>'}
+}
+const bgOld=$('#bgOld'),cgOld=$('#cgOld'),sunEl=$('#sunL');
+function xfade(el,old,draw){
+  const img=el.style.backgroundImage;
+  if(img&&!el.classList.contains('ph')&&!skip){old.style.transition='none';old.style.backgroundImage=img;old.style.opacity=el.style.opacity||1}
+  else old.style.opacity=0;
+  draw();el.style.transition='none';el.style.opacity=0;void el.offsetWidth;
+  el.style.transition='opacity '+(el===cgEl?'.8s':'.45s');el.style.opacity=1;
+  later(()=>{old.style.transition='opacity .25s';old.style.opacity=0},el===cgEl?820:460)}
+function setBg(n){if(S.bg===n)return;S.bg=n;xfade(bgEl,bgOld,drawBg);snowAuto()}
+function drawCh(soft){
+  const n=S.ch;if(!n){chEl.innerHTML='';chEl.style.opacity=0;return}
+  const r=resolve('ch',n);const old=chEl.querySelector('img');
+  if(r&&soft&&old&&chEl.style.opacity!=='0'&&!skip){
+    if(old.getAttribute('src')===r.url)return;
+    chEl.querySelectorAll('img:not(:last-of-type),.tag').forEach(x=>x.remove());
+    const im=document.createElement('img');im.src=r.url;im.alt='';im.style.opacity=0;chEl.appendChild(im);
+    const go=()=>{im.style.opacity=1;later(()=>{[...chEl.querySelectorAll('img')].filter(x=>x!==im).forEach(x=>x.remove())},140)};
+    if(im.complete)requestAnimationFrame(go);else{im.onload=go;im.onerror=go}
+    return}
+  chEl.innerHTML='';chEl.style.opacity=1;
+  if(r){chEl.innerHTML='<img src="'+r.url+'" alt="">'+(r.fb?'<div class="tag">表情：'+esc(n)+'</div>':'')}
+  else chEl.innerHTML='<div class="box">灯<small>'+esc(n)+'</small></div>'}
+function setCh(n){
+  if(n!=='-'&&V.mf&&!/赤いマフラー/.test(n)){const v='赤いマフラー差分・'+n;if(direct('ch',v))n=v;else if(n==='微笑み'||n==='明るい笑顔')n='赤いマフラー差分・微笑み'}
+  S.ch=n==='-'?null:n;drawCh(true)}
+function drawCg(){
+  const n=S.cg;if(!n){cgEl.style.opacity=0;sunEl.classList.remove('on');return}
+  cgEl.style.opacity=1;cgEl.className='L';cgEl.style.backgroundImage='';cgEl.innerHTML='';
+  const r=resolve('cg',n);
+  if(r){cgEl.style.backgroundImage='url("'+r.url+'")';sunEl.classList.toggle('on',/初日の出/.test(n))}
+  else{cgEl.classList.add('ph');cgEl.innerHTML='<div style="margin-bottom:240px"><small>イベントCG</small>'+esc(n)+'</div>'}}
+function setCg(n){const prev=S.cg;S.cg=n==='-'?null:n;
+  if(S.cg){const r=resolve('cg',S.cg);if(r){const seen=store.get('hyk_cgseen',{});if(!seen[S.cg]){seen[S.cg]=1;store.set('hyk_cgseen',seen)}}}
+  if(prev&&S.cg)xfade(cgEl,cgOld,drawCg);else drawCg();snowAuto()}
+function refresh(){drawBg();drawCh();drawCg()}
+
+/* ---------- 音 ---------- */
+const players={bgm:null,amb:null};
+let OPT={speed:45,autoWait:1600,vb:60,va:45,vs:80,big:false,snow:true,flash:false,skipAll:false,dev:false,dbg:false};
+function toast(t,cls){if(cls!=='frag'&&!OPT.dev)return;const d=document.createElement('div');d.className='toast '+(cls||'');d.textContent=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3300)}
+/* 音：フェード・効果音の停止・鐘のあいだBGMを下げる（ダッキング） */
+let duck=1,duckTmr=null;const sePlaying=new Set();
+function baseVol(k){return (k==='bgm'?OPT.vb:k==='amb'?OPT.va:OPT.vs)/100}
+function setVol(k,a){if(a)a.volume=Math.max(0,Math.min(1,baseVol(k)*(a._g==null?1:a._g)*(k==='bgm'?duck:1)))}
+function ramp(a,k,to,ms,end){
+  if(a._rt){clearInterval(a._rt);a._rt=null}
+  if(skip||!ms){a._g=to;setVol(k,a);if(end)end();return}
+  const from=a._g==null?1:a._g,t0=performance.now();
+  a._rt=setInterval(()=>{const r=Math.min(1,(performance.now()-t0)/ms);a._g=from+(to-from)*r;setVol(k,a);if(r>=1){clearInterval(a._rt);a._rt=null;if(end)end()}},30)}
+function fadeOutStop(a,k,ms){ramp(a,k,0,ms,()=>{a.pause()})}
+/* 継ぎ目なしループ：Web Audio でバッファを繰り返す（使えない環境では従来の Audio にもどす） */
+let actx=null;const bufCache=new Map();
+function getCtx(){if(actx)return actx;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{actx=new C()}catch(e){actx=null}return actx}
+function wakeCtx(){const c=getCtx();if(c&&c.state==='suspended')c.resume().catch(()=>{})}
+['pointerdown','keydown','touchstart','touchend','click'].forEach(e=>document.addEventListener(e,wakeCtx,{capture:true,passive:true}));
+const LOOPPT={'snd/s03.mp3':[1.0,53.92],'snd/s14.mp3':[53.240,74.256],'snd/s01.mp3':[36.399,139.437]};/* BGMのループ開始・終了（秒）：'snd/bgm_xxx.mp3':[開始,終了] */
+function loadBuf(url,trim){
+  const ck=url+(trim?'#t':'');
+  if(!bufCache.has(ck))bufCache.set(ck,new Promise((ok,ng)=>{
+    const x=new XMLHttpRequest();x.open('GET',url);x.responseType='arraybuffer';
+    x.onload=()=>{if(x.status&&x.status>=400){ng(new Error('http '+x.status));return}getCtx().decodeAudioData(x.response,b=>ok(b),e=>ng(e||new Error('decode')))};
+    x.onerror=()=>ng(new Error('xhr'));x.send()}).then(b=>{
+      /* mp3 の前後に入る無音（エンコーダの詰め物）を除いた範囲だけをループする */
+      if(LOOPPT[url]){b._ls=LOOPPT[url][0];b._le=LOOPPT[url][1]||b.duration;return b}
+      if(!trim){b._ls=0;b._le=b.duration;return b}
+      const d=b.getChannelData(0),th=1e-4;let s=0,e=d.length-1;
+      while(s<d.length&&Math.abs(d[s])<th)s++;while(e>s&&Math.abs(d[e])<th)e--;
+      b._ls=s/b.sampleRate;b._le=(e+1)/b.sampleRate;return b}));
+  return bufCache.get(ck)}
+function makeLoop(url,k,once,onend){
+  const c=getCtx();
+  if(!c){const a=new Audio(url);a.loop=!once;if(onend){a.addEventListener('ended',onend);a.addEventListener('error',onend)}return a}
+  const g=c.createGain();g.gain.value=0;g.connect(c.destination);
+  const o={_v:0,_dead:false,_src:null,_fb:null,
+    get volume(){return this._v},
+    set volume(v){this._v=v;if(this._fb)this._fb.volume=v;else g.gain.setTargetAtTime(v,c.currentTime,0.015)},
+    play(){wakeCtx();return Promise.resolve()},
+    pause(){this._dead=true;try{if(this._src)this._src.stop()}catch(e){}if(this._fb)this._fb.pause();setTimeout(()=>{try{g.disconnect()}catch(e){}},100)}};
+  loadBuf(url,k==='amb').then(b=>{
+    if(o._dead)return;
+    const s=c.createBufferSource();s.buffer=b;
+    if(!once){s.loop=true;s.loopStart=b._ls;s.loopEnd=b._le}
+    else if(onend)s.onended=()=>{if(!o._dead)onend()};
+    s.connect(g);g.gain.value=o._v;s.start(0,k==='amb'?b._ls:0);o._src=s}).catch(()=>{
+    if(o._dead)return;const a=new Audio(url);a.loop=!once;a.volume=o._v;if(onend){a.addEventListener('ended',onend);a.addEventListener('error',onend)}a.play().catch(()=>{if(onend)onend()});o._fb=a});
+  return o}
+function loopSound(k,n,fade,once){
+  fade=fade||0;
+  if(n!=='-'&&S[k]===n&&players[k])return;
+  const p=players[k];if(p){players[k]=null;if(fade)fadeOutStop(p,k,fade);else{if(p._rt)clearInterval(p._rt);p.pause()}}
+  S[k]=n==='-'?null:n;if(!S[k])return;
+  if(!skip)toast((k==='bgm'?'♪ BGM：':'♪ 環境音：')+n+(fade?'（'+fade/1000+'秒フェード）':''));
+  const r=resolve(k,n);if(r){const a=makeLoop(r.url,k,once,once?()=>{if(players[k]===a){players[k]=null;S[k]=null}}:null);a._g=fade?0:1;setVol(k,a);a.play().catch(()=>{});players[k]=a;if(fade)ramp(a,k,1,fade)}}
+function setDuck(to,ms){
+  if(duckTmr){clearInterval(duckTmr);duckTmr=null}
+  if(skip||!ms){duck=to;setVol('bgm',players.bgm);return}
+  const from=duck,t0=performance.now();
+  duckTmr=setInterval(()=>{const r=Math.min(1,(performance.now()-t0)/ms);duck=from+(to-from)*r;setVol('bgm',players.bgm);if(r>=1){clearInterval(duckTmr);duckTmr=null}},30)}
+function isBell(n){return /鐘/.test(n)}
+function refreshDuck(){let any=false;for(const a of sePlaying)if(a._bell)any=true;setDuck(any?0.45:1,any?300:1200)}
+function se(n,fade,loop){
+  fade=fade||0;
+  if(n==='-'){if(!skip)toast('♪ 効果音を止める'+(fade?'（'+fade/1000+'秒フェード）':''));
+    for(const a of [...sePlaying]){
+      /* 百八つ目の鐘は、鳴りはじめてから8秒は余韻を残す */
+      const rest=a._min&&!skip?a._min-(performance.now()-a._t0):0;
+      const stop=()=>{if(!sePlaying.delete(a))return;if(fade)fadeOutStop(a,'se',fade);else{if(a._rt)clearInterval(a._rt);a.pause()}refreshDuck()};
+      if(rest>0)setTimeout(stop,rest);else stop()}
+    return}
+  if(!skip)toast('♪ 効果音：'+n);
+  const r=resolve('se',n);if(!r)return;
+  let a;const done=()=>{if(sePlaying.delete(a))refreshDuck()};
+  if(skip)for(const b of [...sePlaying])if(b._name===n){sePlaying.delete(b);if(b._rt)clearInterval(b._rt);b.pause()}
+  a=makeLoop(r.url,'se',!loop,done);a._name=n;a._g=1;a._bell=isBell(n);a._t0=performance.now();if(/百八つ目/.test(n))a._min=8000;
+  setVol('se',a);sePlaying.add(a);a.play().catch(done);if(a._bell)refreshDuck()}
+function applyVol(){setVol('bgm',players.bgm);setVol('amb',players.amb);for(const a of sePlaying)setVol('se',a)}
+function stopAll(){for(const k in players){if(players[k]){if(players[k]._rt)clearInterval(players[k]._rt);players[k].pause()}players[k]=null}S.bgm=S.amb=null;for(const a of sePlaying){if(a._rt)clearInterval(a._rt);a.pause()}sePlaying.clear();if(duckTmr)clearInterval(duckTmr);duckTmr=null;duck=1}
+
+/* ---------- 雪 ---------- */
+const cv=$('#snow'),cx=cv.getContext('2d');
+const flakes=Array.from({length:150},()=>({x:Math.random()*1280,y:Math.random()*720,r:.8+Math.random()*2.6,s:.35+Math.random()*1.1,d:Math.random()*6.3}));
+let snowOn=false,snowA=0,frozen=false,snowStopped=false;
+function snowAuto(){snowOn=OPT.snow&&!snowStopped&&!!S.bg&&!/待合室|雑貨屋|居間|部屋|車内|春|車窓|宿の|仏間/.test(S.bg)&&(!S.cg||/雪の降る/.test(S.cg))}
+function snowLoop(){
+  if(!snowOn&&snowA<.005){if(snowA>0){snowA=0;cx.clearRect(0,0,1280,720)}requestAnimationFrame(snowLoop);return}
+  snowA+=((snowOn?1:0)-snowA)*.03;cx.clearRect(0,0,1280,720);
+  if(snowA>.01){cx.fillStyle='rgba(255,255,255,'+(.75*snowA)+')';
+    for(const f of flakes){if(!frozen){f.y+=f.s;f.d+=.012;f.x+=Math.sin(f.d)*.35;if(f.y>725){f.y=-5;f.x=Math.random()*1280}}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.3);cx.fill()}}
+  requestAnimationFrame(snowLoop)}
+requestAnimationFrame(snowLoop);
+
+/* ---------- 時間の計測 ---------- */
+let elapsed=0,lastTick=0,running=false,laps=[],chosen=[],chars=0;
+function tick(){const now=performance.now();if(running)elapsed+=now-lastTick;lastTick=now;$('#clock').textContent=fmt(elapsed)}
+setInterval(tick,250);
+function pause(b){tick();running=!b&&playing}
+function fmt(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+
+/* ---------- 進行 ---------- */
+let FX=null,curChap='―';let pc=0,playing=false,busy=false,typing=false,inChoice=false,newPara=true,lastSay=false,lines=0;
+let curEl=null,curText='',tmr=null,atmr=null,auto=false,skip=false,log=[],curPc=0,freezeFresh=false,hidden=false;
+function hkey(t){let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)}
+let READ=new Set(store.get('hyk_read2',[]));let readDirty=false;
+setInterval(()=>{if(readDirty){store.set('hyk_read2',[...READ]);readDirty=false}},2000);
+let speed=45,autoWait=1600;const MAXROWS=3;
+function drawDbg(){$('#dbg').textContent='好感度 '+val('aff')+'　かけら '+(V.f1?'①':'－')+(V.f2?'②':'－')+(V.f3?'③':'－')+'　'+(V.cleared?'2周目':'1周目')}
+let gen=0;function later(fn,ms){const g=gen;return setTimeout(()=>{if(g===gen)fn()},ms)}
+function hold(ms){busy=true;later(()=>{busy=false;run()},skip?Math.min(ms,120):ms)}
+function run(){
+  if(!playing)return;
+  while(pc<P.length){
+    const c=P[pc++];
+    switch(c.k){
+      case 'br':newPara=true;break;
+      case 'chap':{
+        laps.push({name:c.a,t:elapsed});curChap=/END/.test(c.a)?'終章':c.a;$('#chapName').textContent=curChap;
+        if(/END|エピローグ/.test(c.a)){if(/エピローグ/.test(c.a)){msg.innerHTML='';nameEl.style.display='none';lines=0;newPara=true}break}
+        msg.innerHTML='';nameEl.style.display='none';lines=0;newPara=true;
+        cardEl.textContent=c.a;cardEl.style.opacity=1;winEl.style.opacity=0;fxEl.style.background='#000';fxEl.style.opacity=.88;
+        busy=true;later(()=>{cardEl.style.opacity=0;fxEl.style.opacity=0;FX=null;winEl.style.opacity=1;busy=false;run()},skip?300:2000);return}
+      case 'title':{cardEl.textContent=c.a.replace(/^(GOOD|BAD|TRUE)\s*END\s*/,'');cardEl.style.opacity=1;fxEl.style.background='#000';fxEl.style.opacity=.85;winEl.style.opacity=0;
+        laps.push({name:'（タイトル表示）',t:elapsed,skip:true});
+        busy=true;later(()=>{cardEl.style.opacity=0;fxEl.style.opacity=0;FX=null;winEl.style.opacity=1;busy=false;run()},skip?400:3200);return}
+      case 'bg':setBg(c.a);break;
+      case 'ch':setCh(c.a);break;
+      case 'cg':setCg(c.a);break;
+      case 'bgm':loopSound('bgm',c.a,c.fade,c.once);break;
+      case 'amb':loopSound('amb',c.a,c.fade);break;
+      case 'se':se(c.a,c.fade,c.loop);break;
+      case 'snow':if(c.a==='stop'){snowStopped=true;snowOn=false}else if(c.a==='freeze'){frozen=true;freezeFresh=true}break;
+      case 'set':act(c.a);break;
+      case 'goto':pc=labels[c.a];preload(pc);break;
+      case 'if':{const m=c.a.match(/^(.*?)\s+goto\s+(\S+)$/);if(test(m[1]))pc=labels[m[2]];break}
+      case 'frag':{const [n,...nm]=c.a.split(' ');V['f'+n]=1;drawDbg();toast('かけら'+'①②③'[n-1]+'「'+nm.join(' ')+'」を手に入れた','frag');break}
+      case 'wait':hold(+c.a);return;
+      case 'fx':{
+        const a=c.a;
+        if(a==='black'){FX='black';fxEl.style.background='#000';fxEl.style.opacity=1;msg.innerHTML='';nameEl.style.display='none';lines=0;hold(900);return}
+        if(a==='whiteout'){FX='whiteout';fxEl.style.background=OPT.flash?'#cfd3dc':'#fff';fxEl.style.opacity=1;msg.innerHTML='';nameEl.style.display='none';lines=0;hold(1300);return}
+        if(a==='clear'){FX=null;fxEl.style.opacity=0;later(()=>fxEl.style.background='#000',600);hold(650);return}
+        if(a==='dim'||a==='memory'){FX=a;applyFx();break}
+        if(a==='white'){const keep=FX;fxEl.style.background='#fff';fxEl.style.opacity=OPT.flash?.35:.92;later(()=>{if(keep)applyFx();else fxEl.style.opacity=0},500);later(()=>{if(!FX)fxEl.style.background='#000'},1100);hold(700);return}
+        if(a==='silence'){stopAll();break}
+        break}
+      case 'text':if((pc&15)===0)preload(pc);show(null,c.a);return;
+      case 'say':if((pc&15)===0)preload(pc);show(c.name,c.a);return;
+      case 'choice':choose(c.opts);return;
+      case 'end':finish(c.a);return;
+    }
+  }
+}
+function applyFx(){fxEl.style.transition='opacity .6s';if(FX==='dim'){fxEl.style.background='#000';fxEl.style.opacity=.55}else if(FX==='memory'){fxEl.style.background='#1a1408';fxEl.style.opacity=.45}else if(FX==='black'){fxEl.style.background='#000';fxEl.style.opacity=1}else if(FX==='whiteout'){fxEl.style.background=OPT.flash?'#cfd3dc':'#fff';fxEl.style.opacity=1}else{fxEl.style.opacity=0;fxEl.style.background='#000'}}
+const preloaded=new Set();
+function preload(from){let n=0;for(let i=from;i<P.length&&n<60;i++,n++){const c=P[i];if((c.k==='se'||c.k==='bgm'||c.k==='amb')&&c.a!=='-'&&getCtx()){const r=resolve(c.k,c.a);if(r&&!preloaded.has(r.url)){preloaded.add(r.url);loadBuf(r.url,c.k==='amb').catch(()=>{})}}if(c.k==='bg'||c.k==='cg'||c.k==='ch'){const r=resolve(c.k,c.a);if(r&&!preloaded.has(r.url)){preloaded.add(r.url);const im=new Image();im.src=r.url}}}}
+let wasRead=false;
+function show(name,text){
+  curPc=pc-1;const rk=hkey((name||'')+'|'+text);wasRead=READ.has(rk);if(!wasRead){READ.add(rk);readDirty=true}
+  if(skip&&!wasRead&&!OPT.skipAll){setSkip(false);toast2('まだ読んでいない文章なので、スキップを止めました')}
+  if(name||newPara||lastSay){msg.innerHTML='';lines=0;if(frozen&&!freezeFresh)frozen=false}
+  freezeFresh=false;
+  newPara=false;lastSay=!!name;
+  if(name){nameEl.textContent=name;nameEl.className=/灯|？？？|あかり/.test(name)&&!/父|母/.test(name)?'akari':'';nameEl.style.display='block'}else nameEl.style.display='none';
+  const d=document.createElement('div');d.textContent=text;msg.appendChild(d);
+  const LH=parseFloat(getComputedStyle(msg).lineHeight)||44;
+  if(lines>0&&msg.scrollHeight>LH*MAXROWS+4){msg.innerHTML='';msg.appendChild(d);lines=0}
+  d.textContent='';lines++;chars+=text.length;log.push({name,text});
+  curEl=d;curText=text;more.style.opacity=0;typing=true;
+  const sp=skip?0:speed;
+  if(!sp){d.textContent=text;done();return}
+  let i=0;tmr=setInterval(()=>{i++;d.textContent=text.slice(0,i);if(i>=text.length){clearInterval(tmr);done()}},sp)}
+function done(){typing=false;more.style.opacity='';
+  if(skip)atmr=setTimeout(advance,35);else if(auto)atmr=setTimeout(advance,autoWait+curText.length*30)}
+function advance(){
+  if(hidden){setHide(false);return}
+  if(!playing||busy||inChoice||anyOverlay())return;
+  clearTimeout(atmr);
+  if(typing){clearInterval(tmr);curEl.textContent=curText;done();return}
+  more.style.opacity=0;run()}
+let choiceAt=0,downAt=0,autoWas=false;const CHOICE_DELAY=800;
+document.addEventListener('pointerdown',()=>{downAt=performance.now()},{capture:true,passive:true});
+function choose(opts){
+  inChoice=true;if(skip)setSkip(false);autoWas=auto;if(auto)setAuto(false);
+  curPc=pc-1;saveGame('auto');
+  const box=$('#choices');box.innerHTML='';box.classList.add('lock');choiceAt=performance.now();
+  later(()=>box.classList.remove('lock'),CHOICE_DELAY);
+  const CH=store.get('hyk_chosen',{});
+  opts.filter(o=>!o.cond||test(o.cond)).forEach(o=>{
+    const b=document.createElement('button');b.textContent=o.text;if(CH[o.to])b.classList.add('seen');
+    b.onclick=e=>{e.stopPropagation();const now=performance.now();if(now-choiceAt<CHOICE_DELAY)return;if(e.detail>0&&downAt<choiceAt+CHOICE_DELAY)return;
+      box.style.display='none';inChoice=false;if(o.act)act(o.act);
+      const ch=store.get('hyk_chosen',{});ch[o.to]=1;store.set('hyk_chosen',ch);
+      if(!V.cleared&&/^c[257]_(green|glove|ear|pink|grav|nenga|orange|red|blue)$/.test(o.to)){const pk=store.get('hyk_picks',{});pk[o.to]=1;store.set('hyk_picks',pk)}
+      chosen.push(o.text);log.push({name:'選択',text:o.text});pc=labels[o.to];newPara=true;run();if(autoWas){autoWas=false;setAuto(true)}};
+    box.appendChild(b)});
+  box.style.display='flex';if(document.activeElement)document.activeElement.blur()}
+function setHide(b){hidden=b;winEl.classList.toggle('hide',b)}
+function setSkip(b){skip=b;document.querySelector('[data-a=skip]').classList.toggle('on',b);if(b)advance()}
+function setAuto(b){auto=b;document.querySelector('[data-a=auto]').classList.toggle('on',b);if(b&&!typing)advance()}
+
+/* ---------- セーブ ---------- */
+function lineKey(i){const c=P[i];return c?(c.k+'|'+(c.name||'')+'|'+(c.a||'')+(c.opts?c.opts.map(o=>o.to).join(','):'')):''}
+function saveGame(slot){if(!playing)return;
+  store.set('hyk_save_'+slot,{ver:SCEN,pc:curPc,key:lineKey(curPc),prev:lineKey(curPc-1),V,S:{bg:S.bg,ch:S.ch,cg:S.cg,bgm:S.bgm,amb:S.amb},FX,frozen,snowStopped,elapsed,laps,chosen,chars,chap:curChap,log:log.slice(-200),at:Date.now()});
+  if(slot!=='auto')toast2(slot==='quick'?'クイックセーブしました':'セーブしました')}
+/* 台本が書き換わっていても、保存した行と同じ文を探して続きから始める */
+function fixPc(d){if(d.ver===SCEN||!d.key)return d.pc;if(lineKey(d.pc)===d.key)return d.pc;
+  let best=-1,bd=1e9;for(let i=0;i<P.length;i++)if(lineKey(i)===d.key){let dd=Math.abs(i-d.pc);if(lineKey(i-1)===d.prev)dd-=1e6;if(dd<bd){bd=dd;best=i}}
+  if(best>=0)return best;
+  later(()=>toast2('本文が更新されたため、近い場面から再開します'),300);
+  let c=d.pc;for(const ch of chapters)if(ch.pc<=d.pc)c=ch.pc;return c}
+function toast2(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),2200)}
+const SLOTKEYS=['1','2','3','quick','auto'];
+function latestSave(){let best=null;for(const k of SLOTKEYS){const d=store.get('hyk_save_'+k,null);if(d&&(!best||d.at>best.at))best=d}return best}
+function fmtDate(t){const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+let slMode='save',slAsk=null;
+function openSlots(mode){slMode=mode;slAsk=null;drawSlots();open('slots')}
+function drawSlots(){
+  $('#slTitle').textContent=slMode==='save'?'セーブ':'ロード';
+  $('#slNote').textContent=slMode==='save'?'保存する場所を選んでください。':'続きから始める記録を選んでください。'+(playing?'いまの進み具合は失われます。':'');
+  const keys=slMode==='save'?['1','2','3']:SLOTKEYS;
+  const nm={quick:'クイックセーブ',auto:'オートセーブ（選択肢の前）'};
+  $('#slList').innerHTML=keys.map(k=>{const d=store.get('hyk_save_'+k,null);const lab=nm[k]||('記録 '+k);
+    const info=d?esc(d.chap||'')+'　<small>'+fmtDate(d.at)+'</small>':'<small>空き</small>';
+    const ask=slAsk===k?(slMode==='save'?'上書きしますか？　もう一度押すと保存します':'この記録をロードしますか？　もう一度押すとロードします'):'';
+    return '<button class="btn slot'+(ask?' ask':'')+'" data-slot="'+k+'"'+(slMode==='load'&&!d?' disabled':'')+'><span>'+lab+'<br>'+info+'</span><small>'+ask+'</small></button>'}).join('')}
+$('#slList').addEventListener('click',e=>{const b=e.target.closest('[data-slot]');if(!b||b.disabled)return;e.stopPropagation();const k=b.dataset.slot,d=store.get('hyk_save_'+k,null);
+  const needAsk=slMode==='load'?playing:!!d;
+  if(needAsk&&slAsk!==k){slAsk=k;drawSlots();return}
+  if(slMode==='save'){saveGame(k);slAsk=null;drawSlots()}else loadGame(d)});
+function loadGame(d){if(!d)return;
+  if(document.activeElement)document.activeElement.blur();
+  document.querySelectorAll('.ov').forEach(o=>o.classList.remove('show'));$('#choices').style.display='none';inChoice=false;
+  clearInterval(tmr);clearTimeout(atmr);typing=false;busy=false;stopAll();
+  gen++;$('#title').classList.remove('show');
+  resetVars();Object.assign(V,d.V);if(Object.keys(endings()).length)V.cleared=1;const pk=store.get('hyk_picks',{});for(const k in pk)V['pk_'+k]=1;elapsed=d.elapsed||0;laps=d.laps||[];chosen=d.chosen||[];chars=d.chars||0;log=d.log||[];curChap=d.chap||'―';$('#chapName').textContent=curChap;
+  snowStopped=!!d.snowStopped;frozen=!!d.frozen;freezeFresh=frozen;S={bg:null,ch:null,cg:null,bgm:null,amb:null};
+  S.bg=d.S.bg;S.cg=d.S.cg;setCh(d.S.ch||'-');drawBg();drawCg();snowAuto();bgEl.style.opacity=1;FX=d.FX||null;applyFx();$('#cgOld').style.opacity=0;$('#bgOld').style.opacity=0;
+  if(d.S.bgm)loopSound('bgm',d.S.bgm);if(d.S.amb)loopSound('amb',d.S.amb);
+  msg.innerHTML='';nameEl.style.display='none';lines=0;newPara=true;lastSay=false;winEl.style.opacity=1;cardEl.style.opacity=0;
+  setAuto(false);setSkip(false);setHide(false);drawDbg();
+  pc=fixPc(d);{const c0=P[pc];if(c0&&(c0.k==='text'||c0.k==='say')&&log.length&&log[log.length-1].text===c0.a)log.pop()}playing=true;lastTick=performance.now();running=true;preload(pc);run()}
+
+/* ---------- 開始・終了 ---------- */
+function endings(){return store.get('hyk_endings',{})}
+function start(at){if(document.activeElement)document.activeElement.blur();
+  gen++;resetVars();
+  if(at){V.aff=+$('#dAff').value||0;V.f1=$('#dF1').checked?1:0;V.f2=$('#dF2').checked?1:0;V.f3=$('#dF3').checked?1:0;if(V.f1)V.red=1;if(V.f2)V.gray=1;if(V.f3)V.rack=1}
+  V.cleared=($('#dCleared').checked||Object.keys(endings()).length)?1:0;
+  pc=at||0;elapsed=0;laps=[];chosen=[];chars=0;log=[];cardEl.style.opacity=0;winEl.style.opacity=1;setHide(false);
+  S={bg:null,ch:null,cg:null,bgm:null,amb:null};stopAll();snowStopped=false;frozen=false;FX=null;curChap='―';busy=false;inChoice=false;$('#choices').style.display='none';clearInterval(tmr);clearTimeout(atmr);typing=false;$('#cgOld').style.opacity=0;$('#bgOld').style.opacity=0;
+  msg.innerHTML='';nameEl.style.display='none';lines=0;newPara=true;lastSay=false;
+  bgEl.style.opacity=1;drawBg();drawCh();drawCg();fxEl.style.opacity=0;fxEl.style.background='#000';
+  document.querySelectorAll('.ov').forEach(o=>o.classList.remove('show'));
+  setAuto(false);setSkip(false);drawDbg();
+  playing=true;lastTick=performance.now();running=true;preload(pc);run()}
+function finish(a){
+  const [kind,name]=a.split('|');gen++;playing=false;running=false;tick();setAuto(false);setSkip(false);
+  const en=store.get('hyk_endnames',{});en[kind]=name;store.set('hyk_endnames',en);
+  const e=endings();e[kind]=1;store.set('hyk_endings',e);
+  $('#eKind').textContent=OPT.dev?kind+' END':'END';$('#eName').textContent='「'+name+'」';
+  const fr=val('frags');let hint='記憶のかけら　'+fr+' / 3';
+  if(kind==='BAD'&&V.tbad)hint+='<br>あの夜明けに、言えたはずの言葉がもうひとつある。';
+  else if(kind!=='TRUE'){if(fr<3)hint+='<br>まだ、思い出せていないものがある。';if(val('aff')<5)hint+='<br>彼女に、本当の気持ちを。'}
+  $('#eHint').innerHTML=hint;$('#eDev').style.display=OPT.dev?'':'none';
+  try{localStorage.removeItem('hyk_save_auto');localStorage.removeItem('hyk_save_quick')}catch(e){}
+  const rows=laps.map((l,i)=>{const nx=i+1<laps.length?laps[i+1].t:elapsed;return '<tr><td>'+esc(l.name)+'</td><td>'+fmt(nx-l.t)+'</td></tr>'}).join('');
+  $('#eLaps').innerHTML='<tbody>'+rows+'<tr><th>合計</th><th>'+fmt(elapsed)+'</th></tr></tbody>';
+  $('#eChoices').innerHTML='<tbody>'+(chosen.map(t=>'<tr><td>'+esc(t)+'</td></tr>').join('')||'<tr><td>なし</td></tr>')+'</tbody>';
+  const cpm=elapsed>0?Math.round(chars/(elapsed/60000)):0;
+  $('#eStats').textContent='読んだ文字数 '+chars.toLocaleString()+'字（1分あたり約'+cpm+'字）。好感度 '+val('aff')+'、かけら '+val('frags')+'個。';
+  stopAll();$('#endscr').classList.add('show');titleInfo()}
+function toTitle(){gen++;busy=false;inChoice=false;$('#choices').style.display='none';clearInterval(tmr);clearTimeout(atmr);playing=false;running=false;stopAll();setAuto(false);setSkip(false);document.querySelectorAll('.ov').forEach(o=>o.classList.remove('show'));$('#title').classList.add('show');titleInfo()}
+function titleInfo(){
+  const e=endings(),[ia,inn]=countAssigned('image');
+  $('#tInfo').textContent='見たエンディング：'+(e.BAD?'百七つ目の雪':'？？？')+'　'+(e.GOOD?'目覚めの車内':'？？？')+'　'+(e.TRUE?'百八つ目の鐘':'？？？')+'';
+  $('#tCont').style.display=latestSave()?'':'none'}
+
+/* ---------- 操作 ---------- */
+function anyOverlay(){return !!document.querySelector('.ov.show')}
+function open(id){stage.classList.toggle('attitle',!playing);document.querySelectorAll('.ov').forEach(o=>{if(o.id!=='title'||id!=='assets'&&id!=='debug')o.classList.remove('show')});$('#'+id).classList.add('show');pause(true);if(id==='assets')renderAssets();if(id==='logp')drawLog()}
+function closeOv(o){o.classList.remove('show');if(playing&&!anyOverlay())pause(false);if(!playing&&!anyOverlay())$('#title').classList.add('show')}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=e=>{e.stopPropagation();closeOv(b.closest('.ov'))});
+function drawLog(){$('#logList').innerHTML=log.slice(-300).map(l=>'<div class="logi'+(l.name==='選択'?' sel':'')+'">'+(l.name?'<b>'+esc(l.name==='選択'?'選択肢':l.name)+'</b>':'')+esc(l.text)+'</div>').join('');const ov=$('#logp');setTimeout(()=>ov.scrollTop=ov.scrollHeight,0)}
+stage.addEventListener('click',e=>{if(e.target.closest('.ov,#bar,#choices'))return;advance()});
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const a=b.dataset.a;
+  if(a==='log')open('logp');if(a==='menu')open('menu');if(a==='auto')setAuto(!auto);if(a==='skip')setSkip(!skip);
+  if(a==='hide')setHide(true);if(a==='qsave')openSlots('save');if(a==='qload')openSlots('load')});
+stage.addEventListener('contextmenu',e=>{if(!playing||anyOverlay())return;e.preventDefault();setHide(!hidden)});
+addEventListener('keydown',e=>{
+  if($('#notice').classList.contains('show')){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();$('#notice').click()}return}
+  if(e.key==='Escape'){const o=[...document.querySelectorAll('.ov.show')].find(x=>x.id!=='title'&&x.id!=='endscr');if(o){closeOv(o);return}if(playing)open('menu');return}
+  if(anyOverlay())return;
+  if(inChoice){const bs=[...document.querySelectorAll('#choices button')];const i=bs.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=i<0?(e.key==='ArrowDown'?0:bs.length-1):(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs[n].focus()}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i>=0&&performance.now()-choiceAt>CHOICE_DELAY)bs[i].click()}
+    else if(e.key==='q'||e.key==='Q')saveGame('quick');
+    else if(e.key==='l'||e.key==='L')open('logp');
+    return}
+  if(e.key==='h'||e.key==='H'){setHide(!hidden);return}
+  if(e.key==='q'||e.key==='Q'){saveGame('quick');return}
+  if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();advance()}
+  if(e.key==='l'||e.key==='L')open('logp');
+  if(e.key==='Control'&&!e.repeat)setSkip(true)});
+addEventListener('keyup',e=>{if(e.key==='Control')setSkip(false)});
+stage.addEventListener('wheel',e=>{if(e.deltaY<0&&playing&&!anyOverlay())open('logp')});
+$('#tStart').onclick=()=>start(0);
+$('#tAssets').onclick=()=>open('assets');
+$('#tCont').onclick=()=>loadGame(latestSave());
+$('#tLoad')&&($('#tLoad').onclick=()=>openSlots('load'));
+$('#tOpt').onclick=()=>open('opts');$('#mOpt').onclick=()=>open('opts');
+$('#mSave').onclick=()=>openSlots('save');
+$('#mLoad').onclick=()=>openSlots('load');
+$('#tFull').onclick=()=>{const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el)};
+if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)$('#tFull').style.display='none';
+function rot(){$('#rot').classList.toggle('show',innerHeight>innerWidth*1.1&&!rotDismissed)}
+let rotDismissed=false;$('#rot').onclick=e=>{e.stopPropagation();rotDismissed=true;rot()};addEventListener('resize',rot);rot();
+$('#tDebug').onclick=()=>open('debug');
+$('#notice').addEventListener('click',e=>{e.stopPropagation();wakeCtx();$('#notice').classList.remove('show');$('#title').classList.add('show')});
+/* おもいで（CG・エンディング） */
+const GAL=['序章・再会（後ろ姿）','序章・振り向き','高校時代、ベンチでマフラーを巻く','高校時代、見晴らし台のベンチでスケッチブックに描く主人公','高校時代、彼女が絵をのぞきこむ','雪の降る見晴らし台、ベンチに並ぶ二人','雪の降る見晴らし台、ベンチに並ぶ二人（赤いマフラー）','1本のマフラーを2人で巻いている','始発のホーム、マフラーを巻き返す','ドアのガラス越しの灯','初日の出の光の中で消えていく灯','初日の出の光の中で消えていく灯（別れの笑顔）','灯の見ていた色で描いた絵'];
+function drawGal(){const seen=store.get('hyk_cgseen',{}),e=endings(),en=store.get('hyk_endnames',{});
+  const cnt=GAL.filter(n=>seen[n]).length;
+  $('#galEnd').innerHTML='エンディング　'+['BAD','GOOD','TRUE'].map(k=>e[k]?'「'+esc(en[k]||k)+'」':'？？？').join('　')+'<br>イベントCG　'+cnt+' / '+GAL.length;
+  $('#galList').innerHTML=GAL.map(n=>{const r=resolve('cg',n);return seen[n]&&r?'<button data-cg="'+esc(r.url)+'"><img src="'+esc(r.url)+'" alt="" loading="lazy"></button>':'<button disabled><div class="lock">？</div></button>'}).join('')}
+$('#tGal').onclick=()=>{drawGal();open('gallery')};
+$('#galList').addEventListener('click',e=>{const b=e.target.closest('[data-cg]');if(!b)return;e.stopPropagation();const v=$('#cgView');v.style.backgroundImage='url("'+b.dataset.cg+'")';v.classList.add('show')});
+$('#cgView').addEventListener('click',e=>{e.stopPropagation();e.currentTarget.classList.remove('show')});
+/* クレジット */
+$('#credBody').innerHTML=`<p style="color:var(--ink);font-size:17px">原作・企画・ディレクション　<b>るぎあ</b><br><span style="font-size:15px;color:var(--dim)">物語の構想、各場面の指示、本文の加筆修正、画像の生成と選定、すべての最終判断</span></p>
+<p style="color:var(--ink);font-size:17px">シナリオ<br>るぎあ（構成・指示・加筆修正）<br>Claude（Anthropic の生成AI）による執筆</p>
+<p style="color:var(--ink);font-size:17px">画像（背景・立ち絵・イベントCG）<br>Google Gemini（画像生成AI）で生成し、るぎあが選定<br>合成・修正・色調整などの仕上げに Claude を使用</p>
+<p class="hasBgm" style="display:none;color:var(--ink);font-size:17px">BGM<br>Suno（音楽生成AI・有料プラン）で生成し、るぎあが選定<br>ループの加工に Claude を使用</p>
+<p style="color:var(--ink);font-size:17px">タイトルロゴ・プログラム・音声の加工<br>Claude（Anthropic の生成AI）</p>
+<p style="color:var(--ink);font-size:17px">効果音・環境音<br>効果音ラボ（https://soundeffect-lab.info/）<br>OtoLogic（https://otologic.jp/）CC BY 4.0<br>Freesound（CC0 素材）</p>
+<p style="color:var(--ink);font-size:17px">フォント<br>しっぽり明朝（Shippori Mincho）© The Shippori Mincho Project Authors　SIL Open Font License 1.1</p>
+<p style="font-size:15px">本作は、生成AIを用いて制作しています。</p>`;
+$('#tCred').onclick=()=>open('credits');
+if(Object.keys(BUILTIN).some(k=>k.startsWith('bgm:')))document.querySelectorAll('.hasBgm').forEach(e=>e.style.display='');
+$('#mLog').onclick=()=>open('logp');
+$('#mTitle').onclick=toTitle;
+$('#eTitle').onclick=toTitle;
+$('#dChaps').innerHTML=chapters.filter(c=>!/END|エピローグ/.test(c.name)).map(c=>'<button class="btn" data-pc="'+c.pc+'">'+esc(c.name)+'</button>').join('');
+$('#dChaps').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(b)start(+b.dataset.pc)});
+const sp=$('#sSpeed'),sa=$('#sAuto');
+const OI={vb:'#vBgm',va:'#vAmb',vs:'#vSe'},OC={big:'#sBig',snow:'#sSnow',flash:'#sFlash',skipAll:'#sSkipAll',dev:'#sDev',dbg:'#sDbg'};
+Object.assign(OPT,store.get('hyk_opt',{}));OPT.dev=false;OPT.dbg=false;
+if(store.get('hyk_opt',null)===null&&matchMedia('(prefers-reduced-motion: reduce)').matches){OPT.snow=false;OPT.flash=true}
+if(store.get('hyk_opt',null)===null&&Math.min(innerWidth/1280,innerHeight/720)<.62)OPT.big=true;
+sp.value=100-OPT.speed;sa.value=OPT.autoWait;for(const k in OI)$(OI[k]).value=OPT[k];for(const k in OC)$(OC[k]).checked=!!OPT[k];
+function setOpt(){OPT.speed=speed=100-(+sp.value);OPT.autoWait=autoWait=+sa.value;for(const k in OI)OPT[k]=+$(OI[k]).value;for(const k in OC)OPT[k]=$(OC[k]).checked;
+  $('#sSpeedV').textContent=speed===0?'一瞬で表示':(speed<30?'速い':speed<60?'ふつう':'ゆっくり');$('#sAutoV').textContent=(autoWait/1000).toFixed(1)+'秒';
+  winEl.classList.toggle('big',OPT.big);$('#hud').style.display=OPT.dev?'':'none';$('#dbg').style.display=OPT.dbg?'block':'none';
+  applyVol();snowAuto();store.set('hyk_opt',OPT)}
+document.querySelectorAll('#opts input,#debug input[type=checkbox]').forEach(i=>{i.oninput=i.onchange=()=>{setOpt();titleInfo()}});
+$('#sReset').onclick=()=>{store.set('hyk_endings',{});store.set('hyk_read2',[]);store.set('hyk_picks',{});store.set('hyk_cgseen',{});store.set('hyk_chosen',{});READ=new Set();try{for(const k of ['auto','quick','1','2','3'])localStorage.removeItem('hyk_save_'+k)}catch(e){}titleInfo()};
+setOpt();titleInfo();
+}
+</script>
+</body>
+</html>
