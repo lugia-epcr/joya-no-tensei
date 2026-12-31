@@ -951,9 +951,6 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 緑のマフラー、か。
 なぜだろう。あの子の言う色を、そのまま信じていいのか、少しだけ迷う。
 
-コート掛けの横には、小さな忘れ物棚もあった。
-傘、軍手、片方だけの手袋。その奥に、赤いマフラーと、紺のマフラーが一本ずつ。
-
 @if !pk_c2_green goto c2_m_c2_green
 深い緑のマフラーの毛玉。その手ざわりを、指が先に覚えていた。
 *c2_m_c2_green
@@ -964,12 +961,16 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 白い耳あてをかぶったときの、綿の向こうの静けさ。……知っている。
 *c2_m_c2_ear
 
+コート掛けの横には、小さな忘れ物棚もあった。
+傘、軍手、片方だけの手袋。その奥に、赤いマフラーと、生成りのマフラーが一本ずつ。
+
+
 *c2_pre
 ? 緑のマフラー => c2_green
 ? 青い手袋 => c2_glove
 ? 白い耳あて => c2_ear
 ?[cleared] 忘れ物棚の、赤いマフラー => c2_shelf
-?[cleared && !dz2] 忘れ物棚の、紺のマフラー => c2_decoy
+?[cleared && !dz2] 忘れ物棚の、生成りのマフラー => c2_decoy
 *c2_glove （青い手袋を選んだ場合）
 毛糸の、青い手袋。
 試しに手を入れてみると、指が三本しか入らなかった。子ども用だ。
@@ -1024,9 +1025,9 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 背中で、ラジオがまた「今夜は」と言った。
 
 @goto c1_street
-*c2_decoy （2周目以降：紺のマフラーを選んだ場合）
+*c2_decoy （2周目以降：生成りのマフラーを選んだ場合）
 @set dz2=1
-忘れ物棚の、紺のマフラーを手に取る。
+忘れ物棚の、生成りのマフラーを手に取る。
 ……違う。理由はわからないけれど、これじゃない。
 
 そっと棚に戻して、もう一度、見回す。
@@ -1034,7 +1035,7 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 *c2_shelf （2周目以降：赤いマフラーを選んだ場合）
 @set red=1
 忘れ物棚の、赤いマフラーを手に取る。
-少し色あせて、きちんとたたんで置かれていた。
+きちんとたたんで、棚の奥に置かれていた。
 
 【僕】「……赤、か」
 
@@ -1042,7 +1043,7 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 けれど、なぜか目が離せなかった。
 少し色あせた、どこにでもありそうな赤いマフラー。
 
-迷った末に、赤いマフラーだけを手に取った。
+迷った末に、赤いマフラーだけを持っていくことにした。
 緑のマフラーは、コート掛けに残したまま。
 
 依頼主の指定を無視して、別の色を納品する。
@@ -1594,11 +1595,8 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 わざと声に出して、棚を見て回る。
 @if !cleared goto c5_pre
 
-ピンクの表紙。……前にも、こうして探した。
+ピンク。……前にも、こうして探した。
 あのときも、色が、どこか少しずれていたような。
-
-棚の奥には、こげ茶の表紙のスケッチブックと、金色の缶。
-缶のふたが少し浮いて、すき間から、灰色の表紙がのぞいていた。
 
 @if !pk_c5_pink goto c5_m_c5_pink
 棚の真ん中で、ピンクの表紙がこっちを向いている。その置き方まで、知っていた。
@@ -1607,8 +1605,12 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 銀色の水着の表紙。……前にも、これをピンクだと言い張りかけた気がする。
 *c5_m_c5_grav
 @if !pk_c5_nenga goto c5_m_c5_nenga
-見たこともない干支の年賀状。その値札にも、見覚えがあった。
+あの、見たこともない干支の年賀状。値札の位置まで、見覚えがあった。
 *c5_m_c5_nenga
+
+棚の奥には、こげ茶の表紙のスケッチブックと、金色の缶。
+缶のふたが少し浮いて、すき間から、灰色の表紙がのぞいていた。
+
 
 *c5_pre
 ? ピンクのスケッチブック => c5_pink
@@ -1680,7 +1682,7 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 
 【僕】「……懐かしいな、これ」
 
-ふたを開けると、中に一冊のスケッチブックが入っていた。
+ふたを開ける。すき間からのぞいていたのは、やはりスケッチブックだった。
 灰色の表紙。角はすり切れて、少し波打っている。
 けれど、大事にしまわれていたことは、ひと目でわかった。
 *ch2_return （合流）
@@ -2095,11 +2097,8 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 オレンジの紐。
 言われた色だけを探していたら、また何かを見落とす。
 
-……いや。奥に、もうひとつ、雪に埋もれかけた絵馬掛けがある。
-黄緑の紐と、紫の紐が見えた。
-
 @if !pk_c7_orange goto c7_m_c7_orange
-オレンジの紐の絵馬を、前にも裏返した。……その手の重さだけが、残っている。
+オレンジの紐の絵馬を、前にも裏返した。手のひらに、その重さだけが残っている。
 *c7_m_c7_orange
 @if !pk_c7_red goto c7_m_c7_red
 ゆうき・みほ。相合傘の落書きの、あの傘の傾きまで覚えている。
@@ -2107,6 +2106,10 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 @if !pk_c7_blue goto c7_m_c7_blue
 クレヨンの「サンタさん」。指先に、粉の感触だけが先に戻ってきた。
 *c7_m_c7_blue
+
+見回すと、奥に、もうひとつ、雪に埋もれかけた絵馬掛けがある。
+黄緑の紐と、紫の紐が見えた。
+
 
 *c7_pre
 ? オレンジの紐の絵馬 => c7_orange
@@ -2161,17 +2164,17 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 @goto c7_snow
 *c7_decoy （2周目以降：紫の紐の絵馬を選んだ場合）
 @set dz7=1
-奥の絵馬掛けの、紫の紐の絵馬を裏返す。
+雪をかき分けて奥へ回りこみ、紫の紐の絵馬を裏返す。
 どこかの家族の、家内安全だった。
 
 そっと元に戻して、もう一度、見回す。
 @goto c7_pre
 *c7_rack （2周目以降：黄緑の紐の絵馬を選んだ場合）
 @set rack=1
-奥の、こぢんまりとした絵馬掛けまで、雪をかき分けて回りこむ。
+奥の、こぢんまりとした絵馬掛けの雪を、手で払う。
 
 掛かっている絵馬は、ほんの数枚。
-そのひとつに、黄緑の紐が結ばれていた。
+その中に、さっき見えた黄緑の紐があった。
 
 裏返す。
 
@@ -2191,7 +2194,8 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 見晴らし台のベンチに座って、眼下の町を描いていた。
 
 ふいに、手元に影が差した。
-振り向くより先に、いつもはベンチの端にいるその人が、後ろから描きかけのページをのぞきこんでいた。
+振り向くより先に、いつもはベンチの端にいるその人が、
+後ろから、描きかけのページをのぞきこんでいた。
 
 @cg 高校時代、彼女が絵をのぞきこむ
 肩ごしに、長い黒髪がさらりと流れ落ちてくる。
@@ -3631,7 +3635,7 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 
 【灯の父】「……あの子には、こう見えていたんですか」
 
-【灯の父】「あの子の目のことは、わたしたちだけが知っていました。……知っていて、言えなかった」
+【灯の父】「あの子の目のことは、家族では、わたしたちだけが知っていました。……知っていて、言えなかった」
 
 【灯の父】「学校の検査で引っかかって、かかりつけの先生に診てもらったんです。結果は、あの子には伏せたまま」
 
@@ -4058,7 +4062,7 @@ function choose(opts){
     b.onclick=e=>{e.stopPropagation();const now=performance.now();if(now-choiceAt<CHOICE_DELAY)return;if(e.detail>0&&downAt<choiceAt+CHOICE_DELAY)return;
       box.style.display='none';inChoice=false;if(o.act)act(o.act);
       const ch=store.get('hyk_chosen',{});ch[o.to]=1;store.set('hyk_chosen',ch);
-      if(!V.cleared&&/^c[257]_(green|glove|ear|pink|grav|nenga|orange|red|blue)$/.test(o.to)){const pk=store.get('hyk_picks',{});pk[o.to]=1;store.set('hyk_picks',pk)}
+      if(!V.cleared&&/^c[257]_(green|glove|ear|pink|grav|nenga|orange|red|blue)$/.test(o.to)){const pk=store.get('hyk_picks',{});for(const k in pk)if(k.slice(0,3)===o.to.slice(0,3))delete pk[k];pk[o.to]=1;store.set('hyk_picks',pk)}
       chosen.push(o.text);log.push({name:'選択',text:o.text});pc=labels[o.to];newPara=true;run();if(autoWas){autoWas=false;setAuto(true)}};
     box.appendChild(b)});
   box.style.display='flex';if(document.activeElement)document.activeElement.blur()}
