@@ -6,7 +6,6 @@ Copyright (c) 2026 るぎあ (Lugia). All rights reserved.
 ただし、次の第三者の素材は、それぞれのライセンスに従います。
 - fonts/ 以下のフォント（しっぽり明朝）：SIL Open Font License 1.1（fonts/OFL.txt）
 - OtoLogic の効果音：CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）
-- Freesound の効果音：CC0
 - 効果音ラボの効果音：効果音ラボの利用規約（https://soundeffect-lab.info/agreement/）
 
 This repository is published only to host the game on GitHub Pages. It is NOT open source.

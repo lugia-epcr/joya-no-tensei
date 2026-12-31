@@ -33,7 +33,7 @@ Ctrl（押している間）：既読スキップ（まだ読んでいない文�
 　合成・修正・色調整などの仕上げに Claude を使用
 BGM：Suno（音楽生成AI・有料プラン）で生成し、るぎあが選定。ループの加工に Claude を使用
 タイトルロゴ・プログラム・音声の加工：Claude（Anthropic の生成AI）
-効果音・環境音：OtoLogic／効果音ラボ／Freesound（CC0）（くわしくは下の「素材とライセンス」）
+効果音・環境音：OtoLogic／効果音ラボ（くわしくは下の「素材とライセンス」）
 　自動販売機の作動音は、素材を使わずに合成しました。
 フォント：しっぽり明朝（Shippori Mincho）
 
@@ -51,10 +51,6 @@ BGM：Suno（音楽生成AI・有料プラン）で生成し、るぎあが選�
 【効果音：効果音ラボ】
 効果音の一部に、効果音ラボ（https://soundeffect-lab.info/）の素材を使用しています。
 効果音ラボの素材を、本作から取り出して再配布することはできません。
-
-【効果音：Freesound】
-Freesound（https://freesound.org/）で CC0（パブリックドメイン）として
-公開されている素材を使用しています。
 
 【フォント：しっぽり明朝】
 Copyright 2021 The Shippori Mincho Project Authors

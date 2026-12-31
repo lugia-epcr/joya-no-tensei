@@ -32,7 +32,6 @@
 |---|---|---|
 | 効果音の一部 | OtoLogic（https://otologic.jp） | CC BY 4.0（https://creativecommons.org/licenses/by/4.0/deed.ja）。一部を加工して使用 |
 | 効果音の一部 | 効果音ラボ（https://soundeffect-lab.info/） | 効果音ラボの利用規約。素材の再配布は不可 |
-| 効果音の一部 | Freesound（https://freesound.org/） | CC0 |
 | フォント | しっぽり明朝（https://github.com/fontdasu/ShipporiMincho） | SIL Open Font License 1.1（`fonts/OFL.txt`） |
 
 ## プライバシー
