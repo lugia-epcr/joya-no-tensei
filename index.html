@@ -2714,7 +2714,7 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 
 【僕】「うん」
 
-@bgm 灯のテーマ（静かな編曲）
+@bgm 灯のテーマ（静かな編曲） fade=2000
 @ch 寂しげな微笑み
 
 【灯】「わたしね、二十三のとき、絵の学校に行きたいって言ったの」
@@ -2819,7 +2819,7 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
 
 @ch -
 @bg 参道・夜
-@bgm 灯のテーマ（静かな編曲）
+@bgm 灯のテーマ（静かな編曲） fade=2000
 
 石段を下りる。
 途中で一度だけ、振り返った。
@@ -3765,7 +3765,7 @@ const BUILTIN={
  'bg:商店街・春の昼':'036',
  'bg:白露家の門・春の昼':'057',
  'bg:白露家の仏間・春の昼':'053','bg:見晴らし台・春の昼':'019',
- 'se:ドアの閉まる音':'snd/s07.mp3','se:列車の到着音':'snd/s08.mp3','se:大広間の笑い声':'snd/s13.mp3','se:除夜の鐘':'snd/s06.mp3','se:遠くの鐘の音':'snd/s11.mp3','se:百八つ目の鐘':'snd/s05.mp3','se:雪を踏む音':'snd/s04.mp3','se:自動販売機の作動音':'snd/s12.mp3','bgm:灯のテーマ':'snd/s03.mp3','bgm:百八つ目の鐘（エンディング）':'snd/s14.mp3','bgm:除夜':'snd/s01.mp3','amb:石油ストーブの燃える音':'snd/s15.mp3','amb:走行音':'snd/s02.mp3','amb:遠くから聞こえるテレビの音':'snd/s16.mp3','amb:雪の降る静かな環境音':'snd/s17.mp3','amb:大広間の笑い声':'snd/s18.wav','amb:当たりの電子音':'snd/s09.wav','se:呼び鈴（ゆっくり）':'snd/s10.mp3',
+ 'se:ドアの閉まる音':'snd/s10.mp3','se:列車の到着音':'snd/s08.mp3','se:大広間の笑い声':'snd/s04.mp3','se:除夜の鐘':'snd/s05.mp3','se:遠くの鐘の音':'snd/s07.mp3','se:百八つ目の鐘':'snd/s11.mp3','se:雪を踏む音':'snd/s17.mp3','se:自動販売機の作動音':'snd/s12.mp3','bgm:灯のテーマ':'snd/s14.mp3','bgm:百八つ目の鐘（エンディング）':'snd/s01.mp3','bgm:除夜':'snd/s06.mp3','bgm:灯のテーマ（静かな編曲）':'snd/s03.mp3','amb:石油ストーブの燃える音':'snd/s15.mp3','amb:走行音':'snd/s02.mp3','amb:遠くから聞こえるテレビの音':'snd/s16.mp3','amb:雪の降る静かな環境音':'snd/s18.mp3','amb:大広間の笑い声':'snd/s19.wav','amb:当たりの電子音':'snd/s09.wav','se:呼び鈴（ゆっくり）':'snd/s13.mp3',
  'ch:微笑み':'056',
  'ch:明るい笑顔':'054',
  'ch:いたずらっぽい笑み':'034',
@@ -3882,7 +3882,7 @@ let actx=null;const bufCache=new Map();
 function getCtx(){if(actx)return actx;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{actx=new C()}catch(e){actx=null}return actx}
 function wakeCtx(){const c=getCtx();if(c&&c.state==='suspended')c.resume().catch(()=>{})}
 ['pointerdown','keydown','touchstart','touchend','click'].forEach(e=>document.addEventListener(e,wakeCtx,{capture:true,passive:true}));
-const LOOPPT={'snd/s03.mp3':[1.0,53.92],'snd/s14.mp3':[53.240,74.256],'snd/s01.mp3':[36.399,139.437]};/* BGMのループ開始・終了（秒）：'snd/bgm_xxx.mp3':[開始,終了] */
+const LOOPPT={'snd/s14.mp3':[1.0,53.92],'snd/s01.mp3':[53.240,74.256],'snd/s06.mp3':[36.399,139.437],'snd/s03.mp3':[53.955,180.778]};/* BGMのループ開始・終了（秒）：'snd/bgm_xxx.mp3':[開始,終了] */
 function loadBuf(url,trim){
   const ck=url+(trim?'#t':'');
   if(!bufCache.has(ck))bufCache.set(ck,new Promise((ok,ng)=>{
